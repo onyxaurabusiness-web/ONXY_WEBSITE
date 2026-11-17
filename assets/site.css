@@ -409,3 +409,20 @@ blockquote.quote{margin:0;max-width:30ch;font-size:clamp(24px,2.7vw,38px)}
   .co-dl>div{grid-template-columns:1fr;gap:6px}
 }
 @media(prefers-reduced-motion:reduce){.founder-mark path,.founder-mark circle{stroke-dashoffset:0;transition:none}.road::before{transition:none}}
+
+/* the 3D Gold bottle's overlay: part labels and dimensions, hidden until asked for (used on Home and the Gold page) */
+.g3-ov{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.g3-lbl{position:absolute;left:0;top:0;display:grid;gap:2px;padding-left:16px;margin-top:-14px;opacity:0;transition:opacity .5s var(--ease);white-space:nowrap}
+.g3-lbl::before{content:"";position:absolute;left:0;top:12px;width:10px;height:1px;background:var(--g4,#e8d78a)}
+.g3-lbl b{font:600 11px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--g4,#e8d78a)}
+.g3-lbl i{font-style:normal;font-size:12px;color:rgba(246,239,220,.72)}
+.g3-ov.apart .g3-lbl{opacity:1}
+.g3-dim{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;transition:opacity .5s;font:600 11px 'Hanken Grotesk',sans-serif;letter-spacing:.14em;color:var(--g4,#e8d78a);white-space:nowrap}
+.g3-dim.h{margin-left:-34px;margin-top:-6px}
+.g3-dim.v{margin-top:-7px}
+.g3-ov.dims .g3-dim{opacity:1}
+
+/* the founder's line in the footer and his links on About */
+.foot-founder a{color:inherit;border-bottom:1px solid rgba(197,179,88,.5)}
+.foot-founder a:hover{color:var(--gold)}
+.founder-links{display:flex;flex-wrap:wrap;gap:0 30px}

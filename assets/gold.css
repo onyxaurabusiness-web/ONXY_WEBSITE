@@ -277,16 +277,6 @@ input[type=range].r:focus-visible{outline:2px solid var(--g4);outline-offset:4px
 .live .g-fallback{opacity:0;pointer-events:none}
 .g-sub{margin-top:18px;max-width:40ch;color:rgba(246,239,220,.78);font-size:clamp(16px,1.3vw,18px);line-height:1.6}
 .v-made{margin-top:18px;color:rgba(246,239,220,.7);font-size:15px;line-height:1.7;max-width:56ch}
-.g3-ov{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
-.g3-lbl{position:absolute;left:0;top:0;display:grid;gap:2px;padding-left:16px;margin-top:-14px;opacity:0;transition:opacity .5s var(--ease);white-space:nowrap}
-.g3-lbl::before{content:"";position:absolute;left:0;top:12px;width:10px;height:1px;background:var(--g4)}
-.g3-lbl b{font:600 11px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--g4)}
-.g3-lbl i{font-style:normal;font-size:12px;color:rgba(246,239,220,.72)}
-.g3-ov.apart .g3-lbl{opacity:1}
-.g3-dim{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;transition:opacity .5s;font:600 11px 'Hanken Grotesk',sans-serif;letter-spacing:.14em;color:var(--g4);white-space:nowrap}
-.g3-dim.h{margin-left:-34px;margin-top:-6px}
-.g3-dim.v{margin-top:-7px}
-.g3-ov.dims .g3-dim{opacity:1}
 .v-ui{gap:12px 16px}
 .v-ui .seg button{padding:12px 14px}
 /* the product shoot: four photographs, each opening full size */

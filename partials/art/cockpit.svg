@@ -1,0 +1,28 @@
+<svg class="art" viewBox="0 0 800 600" role="img" aria-label="Line illustration: a cockpit at dawn. Through the two windscreen panes a runway runs out to a ridge of mountains under the rising sun; below are the glareshield and three instruments, with an OnyxAura bottle standing on the glareshield." xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="kdawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0b09"/><stop offset=".58" stop-color="#2b1f10"/><stop offset=".88" stop-color="#8a6a2c"/><stop offset="1" stop-color="#d6c06a"/></linearGradient>
+<clipPath id="kw1"><path d="M100 118 L384 98 L384 330 L72 330 Z"/></clipPath>
+<clipPath id="kw2"><path d="M416 98 L700 118 L728 330 L416 330 Z"/></clipPath>
+</defs>
+<rect class="ln dim" x="30" y="30" width="740" height="540"/>
+<path class="ln dim dash" d="M60 66 H740" stroke-dasharray="3 9"/>
+<g data-depth="6">
+<path fill="url(#kdawn)" d="M100 118 L384 98 L384 330 L72 330 Z"/>
+<path fill="url(#kdawn)" d="M416 98 L700 118 L728 330 L416 330 Z"/>
+<g clip-path="url(#kw1)"><circle cx="400" cy="300" r="46" fill="#d6c06a" fill-opacity=".55"/><path d="M60 300 L118 270 L158 288 L214 240 L262 280 L318 252 L360 284 L392 270 V340 H60Z" fill="#0d0b09" fill-opacity=".85"/><path class="ln dim" d="M60 300 L118 270 L158 288 L214 240 L262 280 L318 252 L360 284 L392 270"/><path class="gd" d="M300 330 L394 298"/></g>
+<g clip-path="url(#kw2)"><circle cx="400" cy="300" r="46" fill="#d6c06a" fill-opacity=".55"/><path d="M408 272 L452 286 L500 246 L548 276 L596 236 L648 278 L700 262 L740 290 V340 H408Z" fill="#0d0b09" fill-opacity=".85"/><path class="ln dim" d="M408 272 L452 286 L500 246 L548 276 L596 236 L648 278 L700 262 L740 290"/><path class="gd" d="M500 330 L406 298"/></g>
+<path class="ln" d="M100 118 L384 98 L384 330 L72 330 Z"/>
+<path class="ln" d="M416 98 L700 118 L728 330 L416 330 Z"/>
+<path class="ln dim" d="M400 314 V330 M400 300 v6"/>
+</g>
+<g data-depth="12">
+<path class="ln fb" d="M40 352 Q400 318 760 352 L760 382 Q400 350 40 382 Z"/>
+<g transform="translate(626 300)"><path class="gd" d="M10 0 H20 V10 L24 18 V54 H6 V18 L10 10 Z"/><path class="gd" d="M8 30 H22"/></g>
+</g>
+<g data-depth="18">
+<circle class="ln fb" cx="230" cy="470" r="48"/><path class="gd" d="M186 476 L274 464"/><path class="ln dim" d="M214 470 H246 M230 470 v10"/>
+<circle class="ln fb" cx="400" cy="478" r="56"/><path class="ln dim" d="M400 428 v10 M400 518 v10 M350 478 h10 M440 478 h10"/><path class="gd" d="M400 478 L424 446"/><circle class="gd" cx="400" cy="478" r="4"/>
+<circle class="ln fb" cx="570" cy="470" r="48"/><path class="gd" d="M570 470 L548 440"/><path class="ln dim" d="M570 426 v8 M570 506 v8 M526 470 h8 M606 470 h8"/>
+</g>
+<path class="ln dim" d="M60 540 H740" data-depth="4"/>
+</svg>

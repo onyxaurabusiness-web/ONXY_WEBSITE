@@ -6,8 +6,16 @@
   <atom:link href="https://www.onyxaura.in/journal/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Slow essays on the vessel, the table, the record and the cabin.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 04 Nov 2026 03:30:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 17 Nov 2026 03:30:00 GMT</lastBuildDate>
   <image><url>https://www.onyxaura.in/assets/logo-mark.png</url><title>ONYXAURA Journal</title><link>https://www.onyxaura.in/journal</link></image>
+  <item>
+    <title>From the Cockpit</title>
+    <link>https://www.onyxaura.in/journal/from-the-cockpit</link>
+    <guid isPermaLink="true">https://www.onyxaura.in/journal/from-the-cockpit</guid>
+    <pubDate>Tue, 17 Nov 2026 03:30:00 GMT</pubDate>
+    <description>How a pilot came to make water: Kunal Yadav, founder and managing director of OnyxAura, on the one detail in every cabin and suite that nobody had considered.</description>
+    <media:content url="https://www.onyxaura.in/assets/journal/from-the-cockpit-16x9.jpg" medium="image" type="image/jpeg" width="1200" height="675"/>
+  </item>
   <item>
     <title>Where the Water Begins</title>
     <link>https://www.onyxaura.in/journal/where-the-water-begins</link>

@@ -342,3 +342,33 @@ button:focus-visible,summary:focus-visible,select:focus-visible,.pimg:focus-visi
 .pcard.soon .prow{flex-direction:column;align-items:stretch;gap:14px;margin-top:auto}
 .pcard.soon .prow .btn{width:100%;justify-content:center}
 .pcard.soon .soon-p{font-size:18px}
+
+/* the two ranges on the collection page: The Reserve and The Everyday */
+.range-bar{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:clamp(56px,7vw,96px)}
+.range-bar a{display:flex;flex-direction:column;gap:8px;padding:26px 30px;background:var(--obsidian);transition:background .5s var(--ease)}
+.range-bar a:hover{background:var(--charcoal)}
+.range-bar .caps{color:var(--mute)}
+.range-bar b{font-size:clamp(26px,3vw,40px);font-weight:400;line-height:1.05}
+.range-bar a:first-child{border-top:1px solid var(--gold)}
+.range-bar a:first-child b{color:var(--gold)}
+.range{scroll-margin-top:110px}
+.range + .range{margin-top:clamp(72px,9vw,128px)}
+.range-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 40px;margin-bottom:34px}
+.range-head .caps{grid-column:1/-1}
+.range-head h2{font-size:clamp(36px,4.6vw,64px);margin:4px 0 0}
+.range-head p:not(.caps){grid-column:1;max-width:56ch;color:rgba(244,241,236,.78);font-size:17px;line-height:1.7}
+.range-head .small{grid-column:2;grid-row:2/4;align-self:end;white-space:nowrap}
+#reserve .range-head h2{color:var(--gold)}
+.pgrid.three{grid-template-columns:repeat(3,1fr)}
+.pcard.gold-card{box-shadow:inset 0 1px 0 var(--gold)}
+.pcard.gold-card .pimg{background:#050402}
+.pcard.gold-card h2 a{color:var(--gold)}
+.range-tag{color:inherit;border-bottom:1px solid rgba(197,179,88,.5);transition:border-color .4s}
+.range-tag:hover{border-color:var(--gold)}
+@media(max-width:1000px){.pgrid.three{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  .pgrid.three{grid-template-columns:1fr}
+  .range-bar a{padding:20px 18px}
+  .range-head{grid-template-columns:1fr}
+  .range-head .small{grid-column:1;grid-row:auto}
+}

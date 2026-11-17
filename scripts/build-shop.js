@@ -61,20 +61,44 @@ const goldStrip = `<a class="gold-strip" href="/gold"><span class="caps gold">Go
 const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: SITE + x[1] })) });
 
 /* ---------- collection ---------- */
-function card(p) {
+// which range a product's format belongs to (assets/catalogue.json "ranges"), e.g. rangeOf('black', 'can') -> The Everyday
+const rangeOf = (id, format) => (cat.ranges || []).find(r => r.items.some(it => it.product === id && (!it.formats || it.formats.includes(format))));
+// a range entry: the product with only the formats that belong in that range, linked to the product page on that format
+function rangeCard(it) {
+  if (it.gold) return goldCard;
+  const p = cat.products.find(x => x.id === it.product), vs = it.formats ? p.variants.filter(v => it.formats.includes(v.format)) : p.variants;
+  const split = vs.length < p.variants.length;
+  return card(Object.assign({}, p, { variants: vs, defaultFormat: vs[0].format }), split ? { id: p.id + '-' + vs[0].format, href: '/collection/' + p.id + '?format=' + vs[0].format } : {});
+}
+const goldCard = `<article class="pcard gold-card" id="gold">
+  <a class="pimg" href="/gold" aria-label="Gold: allocated, not sold">
+    <img class="a" src="/assets/gold/gold-shoot-dark-sm.jpg" alt="The OnyxAura Gold bottle on dark stone: fluted glass in a frame plated in 22-carat gold" width="540" height="723" loading="lazy">
+    <img class="b" src="/assets/gold/gold-shoot-cap-sm.jpg" alt="" width="540" height="723" loading="lazy">
+    <span class="num serif">V</span><span class="soon-tag caps">By allocation</span>
+  </a>
+  <div class="pbody">
+    <h2><a href="/gold">Gold</a></h2>
+    <p class="tag">Allocated, not sold. Made to order, numbered and delivered by hand.</p>
+    <p class="small spec-line">Fluted glass · 22-carat gold-plated frame · 260 mm</p>
+    <div class="prow"><span class="price soon-p">Private allocation</span><a class="btn ghost" href="/contact?seg=gold">Request</a></div>
+    <a class="more caps" href="/gold">Enter Gold</a>
+  </div>
+</article>`;
+function card(p, o = {}) {
+  const href = o.href || '/collection/' + p.id, cid = o.id || p.id;
   if (coming(p)) {
     const sd = defVar(p), pics = sd.card ? `<img class="a" src="${sd.card[0]}" alt="${esc(alt(p, sd))}" width="1000" height="1250" loading="lazy">` + (sd.card[1] ? `\n    <img class="b" src="${sd.card[1]}" alt="" width="600" height="750" loading="lazy">` : '') : canArt;
-    return `<article class="pcard soon${sd.card ? ' has-img' : ''}" id="${p.id}" data-product="${p.id}" data-formats="${p.variants.map(v => v.format).join(' ')}">
-  <a class="pimg" href="/collection/${p.id}" aria-label="${esc(p.name)}: coming soon">
+    return `<article class="pcard soon${sd.card ? ' has-img' : ''}" id="${cid}" data-product="${p.id}" data-formats="${p.variants.map(v => v.format).join(' ')}">
+  <a class="pimg" href="${href}" aria-label="${esc(p.name)}: coming soon">
     ${pics}
     <span class="num serif">${p.numeral}</span><span class="soon-tag caps">Coming soon</span>
   </a>
   <div class="pbody">
-    <h2><a href="/collection/${p.id}">${esc(p.name)}</a></h2>
+    <h2><a href="${href}">${esc(p.name)}</a></h2>
     <p class="tag">${esc(p.tagline)}</p>
     <p class="small spec-line">${esc(p.variants.map(v => FMT[v.format] + ' ' + v.volume).join(' · ') + ' · pH ' + range(p.ph))}</p>
     <div class="prow"><span class="price soon-p">In preparation</span><a class="btn ghost" href="/contact?seg=other&amp;about=${p.id}">Register interest</a></div>
-    <a class="more caps" href="/collection/${p.id}">Details</a>
+    <a class="more caps" href="${href}">Details</a>
   </div>
 </article>`;
   }
@@ -83,26 +107,26 @@ function card(p) {
   const spec = p.variants.map(v => FMT[v.format] + ' ' + v.volume).join(' · ') + ' · pH ' + range(p.ph);
   const fmtBtns = p.variants.length > 1 ? `<div class="seg mini" role="group" aria-label="${esc(p.name)} format">${p.variants.map(v => `<button type="button" class="${v === d ? 'on' : ''}" data-sku="${v.sku}" data-format="${v.format}" data-price="${v.price}" data-alt="${esc(alt(p, v))}" aria-pressed="${v === d}">${FMT[v.format]} ${esc(v.volume)}</button>`).join('')}</div>`
     : `<div class="seg mini solo" role="group" aria-label="${esc(p.name)} format"><button type="button" class="on" data-sku="${d.sku}" data-format="${d.format}" data-price="${d.price}" data-alt="${esc(alt(p, d))}" aria-pressed="true">${esc(d.label)} ${esc(d.volume)}</button></div>`;
-  return `<article class="pcard" id="${p.id}" data-product="${p.id}" data-formats="${p.variants.map(v => v.format).join(' ')}" data-imgs='${JSON.stringify(imgs)}'>
-  <a class="pimg" href="/collection/${p.id}" aria-label="${esc(p.name)}: view details">
+  return `<article class="pcard" id="${cid}" data-product="${p.id}" data-formats="${p.variants.map(v => v.format).join(' ')}" data-imgs='${JSON.stringify(imgs)}'>
+  <a class="pimg" href="${href}" aria-label="${esc(p.name)}: view details">
     <img class="a" src="${d.card[0]}" alt="${esc(alt(p, d))}" width="1000" height="1250" loading="lazy">
     <img class="b" src="${d.card[1]}" alt="" width="1000" height="1250" loading="lazy">
     <span class="num serif">${p.numeral}</span>
   </a>
   <div class="pbody">
-    <h2><a href="/collection/${p.id}">${esc(p.name)}</a></h2>
+    <h2><a href="${href}">${esc(p.name)}</a></h2>
     <p class="tag">${esc(p.tagline)}</p>
     <p class="small spec-line">${esc(spec)}</p>
     ${fmtBtns}
     <div class="prow"><span class="price-wrap"><span class="mrp caps">MRP</span><span class="price" data-amount>${inr(d.price)}</span></span><button type="button" class="btn primary" data-add>Add to cart</button></div>
-    <a class="more caps" href="/collection/${p.id}">Details</a>
+    <a class="more caps" href="${href}">Details</a>
   </div>
 </article>`;
 }
 
 function collectionPage() {
-  const title = 'Collection: One Standard, Four Waters — ONYXAURA';
-  const desc = 'Incline, Black Water and Himalayan: Himalayan waters filtered, balanced and sealed in Bengaluru. Glass bottles from ₹399 and clear cans from ₹125 MRP. Order online.';
+  const title = 'Collection: The Reserve and The Everyday — ONYXAURA';
+  const desc = 'Two ranges, one standard. The Reserve: Gold, Black Water in glass and Incline. The Everyday: Black Water and Himalayan in clear cans, Coconut soon. From ₹125 MRP.';
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', '@id': SITE + '/collection#webpage', url: SITE + '/collection', name: 'Collection', description: desc, inLanguage: 'en',
       isPartOf: { '@type': 'WebSite', name: 'ONYXAURA', url: SITE + '/' }, breadcrumb: { '@id': SITE + '/collection#breadcrumb' },
@@ -116,8 +140,8 @@ function collectionPage() {
 <section class="page-hero shop-hero">
   <div class="wrap">
     <p class="caps gold" style="margin-bottom:26px">Collection</p>
-    <h1>One standard. Four waters.</h1>
-    <p class="lead">Drawn high in the Himalaya, filtered and balanced in our own plant near Bengaluru, sealed and coded batch by batch. What changes is the occasion.</p>
+    <h1>One standard. Two ranges.</h1>
+    <p class="lead">Drawn high in the Himalaya, filtered and balanced in our own plant near Bengaluru, sealed and coded batch by batch. The Reserve is for the table; The Everyday travels with you.</p>
     <ul class="shop-facts" aria-label="At a glance">
       <li><b>${live.length}</b><span>waters on sale today</span></li>
       <li><b>${inr(Math.min(...live.map(fromPrice)))}</b><span>MRP, from</span></li>
@@ -128,15 +152,13 @@ function collectionPage() {
 </section>
 <section class="shop-sec">
   <div class="wrap">
-    <div class="shop-bar">
-      <div class="seg" role="group" aria-label="Filter by format"><button type="button" class="on" data-f="all" aria-pressed="true">All</button><button type="button" data-f="glass" aria-pressed="false">Glass</button><button type="button" data-f="can" aria-pressed="false">Can</button></div>
-      <p class="small" data-count aria-live="polite">${cat.products.length} pieces</p>
-    </div>
-    <div class="pgrid"><!--PRODUCTS-->
-${cat.products.map(card).join('\n')}
-<!--/PRODUCTS--></div>
-    <p class="empty small" data-empty hidden>Nothing in that format.</p>
-    ${goldStrip}
+    <nav class="range-bar" aria-label="Ranges">${cat.ranges.map(r => `<a href="#${r.id}"><span class="caps">${esc(r.eyebrow)}</span><b class="serif">${esc(r.name)}</b></a>`).join('')}</nav>
+${cat.ranges.map(r => `    <section class="range" id="${r.id}" aria-labelledby="${r.id}-h">
+      <header class="range-head"><p class="caps gold">${esc(r.eyebrow)}</p><h2 id="${r.id}-h">${esc(r.name)}</h2><p>${esc(r.line)}</p><span class="small">${r.items.length} pieces</span></header>
+      <div class="pgrid three">
+${r.items.map(rangeCard).join('\n')}
+      </div>
+    </section>`).join('\n')}
     <p class="note" style="margin-top:44px">All prices are MRP, inclusive of all taxes. pH and TDS are target specifications; every batch is tested and recorded before it leaves the plant, and the report is available on request.</p>
     <p class="small" style="margin-top:22px">Ordering for a venue, a cabin or an event? <a class="link" href="/contact?seg=corporate">Write to us.</a></p>
   </div>
@@ -153,7 +175,8 @@ ${cat.products.map(card).join('\n')}
 /* ---------- product ---------- */
 function productPage(p) {
   const d = defVar(p), path_ = '/collection/' + p.id, soon = coming(p);
-  const title = p.name + ': ' + p.tagline.replace(/\.$/, '').replace(/\. Coming soon$/, '') + ' — ONYXAURA';
+  // the name and the first sentence of the tagline, so the title stays under 70 characters
+  const title = p.name + ': ' + p.tagline.split('. ')[0].replace(/\.$/, '') + ' — ONYXAURA';
   const others = cat.products.filter(x => x.id !== p.id);
   const images = [...new Set(p.variants.flatMap(v => (v.images || []).map(i => SITE + i.src)))];
   const ldProduct = {
@@ -171,6 +194,7 @@ function productPage(p) {
   ] };
   const data = {
     id: p.id, name: p.name, defaultFormat: d.format, soon,
+    rangeByFormat: Object.fromEntries(p.variants.map(v => { const r = rangeOf(p.id, v.format); return [v.format, r ? { id: r.id, name: r.name } : null]; })),
     views: Object.fromEntries(p.variants.map(v => [v.format, v.images || []])),
     packViews: Object.fromEntries(p.variants.flatMap(v => v.packs.filter(k => k.images).map(k => [v.sku + '.' + k.units, k.images]))),
     ranges: cat.products.map(x => ({ id: x.id, name: x.name, numeral: x.numeral, range: x.ph })),
@@ -214,7 +238,7 @@ function productPage(p) {
       <ul class="thumbs">${d.images.map((x, i) => `<li><button type="button" class="${i === 0 ? 'on' : ''}" data-view="${i}" aria-label="${esc(x.label)}" aria-pressed="${i === 0}"><img src="${x.src}" alt="" width="600" height="750" loading="lazy"></button></li>`).join('')}</ul>
     </div>` : `<div class="gallery soon-gallery"><div class="vstage soon">${canArt}<span class="soon-tag caps">Coming soon</span></div></div>`;
     panel = `<div class="panel">
-      <p class="caps gold">${p.numeral} &middot; ${esc(p.kind)}</p>
+      <p class="caps gold">${p.numeral} &middot; ${esc(p.kind)}${rangeOf(p.id, d.format) ? ` &middot; <a class="range-tag" data-range href="/collection#${rangeOf(p.id, d.format).id}">${esc(rangeOf(p.id, d.format).name)}</a>` : ''}</p>
       <h1>${esc(p.name)}</h1>
       <p class="tagline serif">${esc(p.tagline)}</p>
       <p class="lead">${esc(p.lead)}</p>
@@ -236,7 +260,7 @@ function productPage(p) {
       <ul class="thumbs" data-thumbs>${thumbs}</ul>
     </div>`;
     panel = `<div class="panel">
-      <p class="caps gold">${p.numeral} &middot; ${esc(p.kind)}</p>
+      <p class="caps gold">${p.numeral} &middot; ${esc(p.kind)}${rangeOf(p.id, d.format) ? ` &middot; <a class="range-tag" data-range href="/collection#${rangeOf(p.id, d.format).id}">${esc(rangeOf(p.id, d.format).name)}</a>` : ''}</p>
       <h1>${esc(p.name)}</h1>
       <p class="tagline serif">${esc(p.tagline)}</p>
       <p class="lead">${esc(p.lead)}</p>

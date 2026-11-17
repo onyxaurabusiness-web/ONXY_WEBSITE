@@ -10,6 +10,30 @@
     "label": "Confirmed on call",
     "note": "Delivered across India, usually within one to two weeks. We call to confirm every order, and any delivery charge, before it is dispatched."
   },
+  "ranges": [
+    {
+      "id": "reserve",
+      "name": "The Reserve",
+      "eyebrow": "The premium range",
+      "line": "Glass, gold and a numbered edition: the waters we set on the finest tables, in cabins and in private homes.",
+      "items": [
+        { "gold": true },
+        { "product": "black", "formats": ["glass"] },
+        { "product": "incline", "formats": ["glass"] }
+      ]
+    },
+    {
+      "id": "everyday",
+      "name": "The Everyday",
+      "eyebrow": "The everyday range",
+      "line": "Clear cans for the gym, the road and the office: the same standard of water, made to travel with you.",
+      "items": [
+        { "product": "black", "formats": ["can"] },
+        { "product": "himalayan" },
+        { "product": "coconut" }
+      ]
+    }
+  ],
   "products": [
     {
       "id": "incline",

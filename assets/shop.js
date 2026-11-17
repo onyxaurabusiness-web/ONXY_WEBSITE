@@ -24,7 +24,7 @@
   /* ================= collection ================= */
   var grid = $('.pgrid');
   if (grid) {
-    var cards = $$('.pcard', grid);
+    var cards = $$('.pcard');   // every range's grid
     var fmtOf = function (c) { return $('.seg.mini button.on', c); };
     var pick = function (card, btn) {
       var imgs = JSON.parse(card.getAttribute('data-imgs') || '{}')[btn.dataset.format];
@@ -128,7 +128,7 @@
     $$('button', fmtBox).forEach(function (b) {
       b.addEventListener('click', function () {
         state.format = b.dataset.format; pressed($$('button', fmtBox), b);
-        paintPacks(); paintPrice(); buildThumbs(); setView(0);
+        paintPacks(); paintPrice(); buildThumbs(); setView(0); paintRange();
       });
     });
     packBox.addEventListener('click', function (e) {
@@ -167,6 +167,11 @@
     }
     thumbs.addEventListener('click', function (e) { var b = e.target.closest('button[data-view]'); if (b) setView(+b.dataset.view); });
     buildThumbs(); setView(0);
+    // the range follows the format (Black Water: glass is The Reserve, the can is The Everyday)
+    function paintRange() { var tag = $('[data-range]'), r = D.rangeByFormat && D.rangeByFormat[state.format]; if (tag && r) { tag.textContent = r.name; tag.setAttribute('href', '/collection#' + r.id); } }
+    // a link from the collection can ask for one format: /collection/black?format=can
+    var want = new URLSearchParams(location.search).get('format');
+    if (want && want !== state.format) { var wb = $('button[data-format="' + want + '"]', fmtBox); if (wb) wb.click(); }
 
     stage.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); setView(state.view + 1); }
