@@ -3,6 +3,7 @@
 //  - injects partials/header.html and partials/footer.html into every page (root, /journal and /collection)
 //  - inlines partials/art/<name>.svg where a page has <!--ART:name--><!--/ART-->
 //  - fills reading times for journal essays (<!--RT--> in an essay, <!--RT:slug--> on the index)
+//  - renders approved testimonials from assets/testimonials.json into the home page (scripts/build-testimonials.js)
 //  - creates quiet placeholder pages for menu destinations that do not exist yet (files tagged data-stub)
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
@@ -10,6 +11,7 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const header = read('partials/header.html').trim(), footer = read('partials/footer.html').trim();
 
 require('./build-shop'); // writes collection.html and collection/<product>.html from assets/catalogue.json
+const tCount = require('./build-testimonials')(); // fills the home page testimonials from assets/testimonials.json
 
 const stubs = {
   source: ['The Source', 'Where it begins.', 'Every bottle can be traced to one place.'],
@@ -96,4 +98,4 @@ for (const f of pages) {
        .replace(rtRe, () => '<!--RT-->' + (rt[path.basename(f, '.html')] || '') + '<!--/RT-->');
   fs.writeFileSync(path.join(root, f), h);
 }
-console.log('built ' + pages.length + ' pages');
+console.log('built ' + pages.length + ' pages; ' + tCount + ' testimonial(s) on the home page');

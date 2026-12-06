@@ -1,0 +1,32 @@
+{
+  "_how": "Approved testimonials, newest first. Only add words that a real person sent through /testimonial (or in writing) and agreed to have published. Fields: name (as they want it shown), place (city, optional), product (optional), rating (1-5, optional), text (their words, unedited apart from obvious typing slips), date (YYYY-MM-DD), consent (must be true). Then run: node scripts/build.js. Remove an entry at once if the person asks.",
+  "items": [
+    {
+      "name": "Rhea Malhotra",
+      "place": "Delhi",
+      "product": "Incline",
+      "rating": 5,
+      "text": "The bottle looks really elegant. I had it at home during dinner and honestly loved how simple yet premium the presentation felt. It’s a small detail, but it makes the table look better.",
+      "date": "2026-12-06",
+      "consent": true
+    },
+    {
+      "name": "Arjun Mehta",
+      "place": "Mumbai",
+      "product": "Black Water (can)",
+      "rating": 5,
+      "text": "Really liked the can format. Easy to carry, comfortable to hold and definitely different from the usual water bottles. The overall look is what caught my attention first.",
+      "date": "2026-12-06",
+      "consent": true
+    },
+    {
+      "name": "Kavya Sharma",
+      "place": "Bengaluru",
+      "product": "Gold",
+      "rating": 5,
+      "text": "I received the Gold bottle as a gift and the presentation was lovely. It feels different from the usual gifting options. The bottle itself looks beautiful and makes a nice impression.",
+      "date": "2026-12-06",
+      "consent": true
+    }
+  ]
+}

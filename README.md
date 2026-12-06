@@ -13,7 +13,7 @@ The header (mega-menu) and footer live once, in `partials/`. The build writes th
 ## Pages
 | Page | Notes |
 |---|---|
-| `/` | Home: hero film, the source, the Himalaya in numbers (sourced), the craft, the collection with MRPs, Gold in 3D |
+| `/` | Home: hero film, the source, the Himalaya in numbers (a film carousel, `assets/squeeze.js`), the craft in two photographs (`assets/home-duo.js`), the brand story in seven chapters (`assets/story.js`), the collection with MRPs, testimonials, Gold in 3D. Styles for the new sections: `assets/home-story.css` |
 | `/collection`, `/collection/<incline\|black\|himalayan\|coconut>` | The shop, generated from `assets/catalogue.json` |
 | `/checkout`, `/order` | Order request and confirmation (both `noindex`) |
 | `/gold` | Gold: the 3D bottle, the edition, the vessel inspector, the papers, how to receive one |
@@ -21,7 +21,8 @@ The header (mega-menu) and footer live once, in `partials/`. The build writes th
 | `/craft` | The seven-station line, the clean room, the vessels, the seal, the batch code, what we test and how often |
 | `/partnerships` | Aviation, hospitality, corporate, private label, working with us, brochures. Supports `?for=BrandName` |
 | `/about` | The founder, what sets it apart, the road, the company |
-| `/journal`, `/journal/<essay>` | Five essays; Essay V (Where the Water Begins) cites its sources |
+| `/journal`, `/journal/<essay>` | Six essays; Essay V (Where the Water Begins) cites its sources; Essay VI is the founder's story |
+| `/testimonial` | Share your experience: the form that collects testimonials (see below) |
 | `/contact` | Private Enquiry; `?seg=gold` opens the Gold tab, `?about=coconut` pre-fills a note |
 | `/privacy`, `/terms` | Plain-language privacy and terms of sale |
 
@@ -42,6 +43,14 @@ Set in Vercel > Settings > Environment Variables, then redeploy:
 - `RESEND_API_KEY` (from resend.com; without it the forms fall back to the visitor's email app, addressed to hello@onyxaura.in)
 - `TO_EMAIL` (optional, default hello@onyxaura.in)
 - `FROM_EMAIL` (optional; an address on a Resend-verified domain, e.g. website@onyxaura.in)
+
+## Testimonials
+- Visitors write on `/testimonial` (linked from the footer, the home page and the order page; `?product=Gold` pre-selects a water). `POST /api/testimonial` checks the form and emails it to the team with a ready-to-paste entry. Without `RESEND_API_KEY` the visitor's email app opens with everything filled in.
+- **Nothing is published automatically.** To publish one, paste its entry at the top of `items` in `assets/testimonials.json`, run `node scripts/build.js` and deploy. The build writes the approved words into the home page as plain HTML (good for search). Correct spelling only, never meaning, and only with `"consent": true`. With no entries, the home page shows an invitation instead.
+- Never write or invent a testimonial: only real, consented words.
+
+## Films
+The films are in `assets/video/` (hero and source) and `assets/himalaya/` (the four numbers), each at two sizes: `-1280`/`-960` for desktop, `-540`/`-600` for phones, with a `.webp` still of the first frame. The home carousel loads a film only for the card in front, only near the screen, and never with reduced motion or data saver on. The original full-size files were moved out of the site to `../_originals/`.
 
 ## Pitch links
 Add `?for=BrandName` to any URL, e.g. `onyxaura.in/partnerships?for=Taj`. The name is shown in a banner and carried through internal links and the enquiry form.

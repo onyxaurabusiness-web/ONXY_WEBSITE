@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://www.onyxaura.in/assets/products/collection-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"ONYXAURA","url":"https://www.onyxaura.in/","logo":"https://www.onyxaura.in/assets/logo-mark.svg","slogan":"Water, Elevated.","email":"hello@onyxaura.in","legalName":"Onyx Aura Private Limited","foundingDate":"2026","address":[{"@type":"PostalAddress","addressLocality":"Raipur","addressRegion":"Chhattisgarh","addressCountry":"IN"},{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}],"description":"OnyxAura is a water house: Himalayan waters, filtered, balanced and sealed in Bengaluru.","@id":"https://www.onyxaura.in/#organization","sameAs":["https://www.instagram.com/onyxaura.official/"],"founder":{"@id":"https://www.onyxaura.in/#kunal-yadav"}},{"@type":"Person","@id":"https://www.onyxaura.in/#kunal-yadav","name":"Kunal Yadav","jobTitle":"Founder & Managing Director","description":"Former pilot; founder and managing director of OnyxAura.","worksFor":{"@id":"https://www.onyxaura.in/#organization"},"sameAs":["https://www.instagram.com/sky_vibein/"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"ONYXAURA","url":"https://www.onyxaura.in/","logo":"https://www.onyxaura.in/assets/logo-mark.svg","slogan":"Water, Elevated.","email":"hello@onyxaura.in","legalName":"Onyx Aura Private Limited","foundingDate":"2026","address":[{"@type":"PostalAddress","addressLocality":"Raipur","addressRegion":"Chhattisgarh","addressCountry":"IN"},{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}],"description":"OnyxAura is a water house: Himalayan waters, filtered, balanced and sealed in Bengaluru.","@id":"https://www.onyxaura.in/#organization","sameAs":["https://www.instagram.com/onyxaura.official/"],"founder":{"@id":"https://www.onyxaura.in/#founder"}},{"@type":"Person","@id":"https://www.onyxaura.in/#founder","name":"Capt. Kunal","givenName":"Kunal","honorificPrefix":"Capt.","jobTitle":"Founder & Managing Director","description":"Former pilot; founder and managing director of OnyxAura.","worksFor":{"@id":"https://www.onyxaura.in/#organization"}}]}</script>
 <meta name="theme-color" content="#070707">
 <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,6 +28,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/home-story.css">
+<link rel="preload" as="image" href="/assets/video/hero-1280.webp" type="image/webp" fetchpriority="high">
 </head>
 <body data-page="home">
 <!--HEADER-->
@@ -107,7 +109,7 @@
 
 <!-- 1. Hero -->
 <section class="hero hero-video">
-  <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="/assets/source-poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="/assets/hero.mp4" type="video/mp4"></video>
+  <video class="hero-bg" autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-1280.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="/assets/video/hero-1280.mp4" type="video/mp4" media="(min-width: 761px)"><source src="/assets/video/hero-540.mp4" type="video/mp4"></video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
     <div>
@@ -141,111 +143,233 @@
   </div></div>
 </section>
 
-<!-- 4. The Himalaya, in numbers -->
-<section class="numbers" aria-labelledby="num-h">
+<!-- 4. The Himalaya, in numbers: four films in a squeeze carousel (assets/squeeze.js) -->
+<section class="numbers" id="numbers" aria-labelledby="num-h">
   <div class="wrap">
-    <p class="caps gold" id="num-h">The Himalaya, in numbers</p>
-    <ul class="num-row">
-      <li class="rv"><b data-countup="3">3</b><span class="u">million</span><span class="d">springs in the Indian Himalayan Region, out of some five million across India.</span><a class="src" href="https://dst.gov.in/sites/default/files/NITI-Aayog-report-Springs-29Dec2017-FINAL.pdf" target="_blank" rel="noopener">NITI Aayog, 2018</a></li>
-      <li class="rv"><b data-countup="50">50</b><span class="u">million</span><span class="d">people in the Himalayan states rely on those springs for their water.</span><a class="src" href="https://dst.gov.in/sites/default/files/NITI-Aayog-report-Springs-29Dec2017-FINAL.pdf" target="_blank" rel="noopener">NITI Aayog, 2018</a></li>
-      <li class="rv"><b><span data-countup="55">55</span>&ndash;<span data-countup="96">96</span></b><span class="u">percent</span><span class="d">of the flow of mountain springs in the western Himalaya comes from snowmelt, isotope studies show.</span><a class="src" href="https://link.springer.com/doi/10.1007/s10040-017-1666-1" target="_blank" rel="noopener">Jeelani et al.</a></li>
-      <li class="rv"><b data-countup="7">7</b><span class="u">stations</span><span class="d">between the spring and the sealed bottle, in our own plant near Bengaluru.</span><a class="src" href="/craft">The Craft</a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 5. The Craft (teaser) -->
-<section class="craft">
-  <div class="wrap split">
-    <div class="rv">
-      <p class="caps gold">The Craft</p>
-      <h2>Filtered. Balanced. Sealed. Recorded.</h2>
-      <p class="lead">Sand and activated carbon, micron filters and a reverse-osmosis membrane; minerals balanced back to each water&rsquo;s profile; then ozone and ultraviolet light. Every bottle is filled in a clean room near Kempegowda International Airport, sealed with a tamper band, and coded batch by batch.</p>
-      <a class="tlink" href="/craft">See how it is made <span aria-hidden="true">&rarr;</span></a>
+    <div class="sq-head">
+      <div><p class="caps gold">The Himalaya, in numbers</p><h2 id="num-h" class="rv">From snow to seal, in four numbers.</h2></div>
+      <p class="sq-lead rv">Our water begins as Himalayan snow. This is its journey in four sourced numbers: open a panel to watch it, or let the films play through.</p>
     </div>
-    <figure class="slot photo rv" role="img" aria-label="The cap and gold mark of an OnyxAura Incline bottle">
-      <img src="/assets/products/incline-cap.jpg" alt="" loading="lazy" width="600" height="750">
-    </figure>
+    <div class="sq" data-squeeze data-autoplay="7000" data-label="The Himalaya, in numbers">
+      <ol class="sq-data">
+        <li data-video="/assets/himalaya/1" data-tag="01 · The springs" data-alt="A waterfall pouring down a forested Himalayan cliff into a rocky stream">
+          <figure class="sq-fig"><img src="/assets/himalaya/1-600.webp" alt="A waterfall pouring down a forested Himalayan cliff into a rocky stream" loading="lazy" width="600" height="400"></figure>
+          <div class="sq-card"><span class="sq-step">01 <i>The springs</i></span><span class="sq-fig-n"><b class="sq-num" data-n="3">3</b><span class="sq-u">million</span></span><span class="sq-line">springs rise in the Indian Himalayan Region.</span></div>
+          <div class="sq-copy"><p><span class="t">Some three million of India&rsquo;s five million springs rise in the Himalaya.</span> <span class="d">They are the mountains&rsquo; first water: snow and rain that sink into the rock, travel slowly through it, and surface lower down.</span></p><a class="sq-act" href="https://dst.gov.in/sites/default/files/NITI-Aayog-report-Springs-29Dec2017-FINAL.pdf" target="_blank" rel="noopener">Source &middot; NITI Aayog, 2018<svg viewBox="0 0 6 9" aria-hidden="true"><path d="M1.2 1 4.7 4.5 1.2 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </li>
+        <li data-video="/assets/himalaya/2" data-tag="02 · The people" data-alt="Yaks grazing on a high meadow below snow-covered Himalayan peaks">
+          <figure class="sq-fig"><img src="/assets/himalaya/2-600.webp" alt="Yaks grazing on a high meadow below snow-covered Himalayan peaks" loading="lazy" width="600" height="400"></figure>
+          <div class="sq-card"><span class="sq-step">02 <i>The people</i></span><span class="sq-fig-n"><b class="sq-num" data-n="50">50</b><span class="sq-u">million</span></span><span class="sq-line">people in the Himalayan states rely on those springs.</span></div>
+          <div class="sq-copy"><p><span class="t">Fifty million people in the Himalayan states rely on those springs for their water.</span> <span class="d">For villages and herders across the range, a spring is not scenery. It is the tap and the trough, and often the reason a village stands where it does.</span></p><a class="sq-act" href="https://dst.gov.in/sites/default/files/NITI-Aayog-report-Springs-29Dec2017-FINAL.pdf" target="_blank" rel="noopener">Source &middot; NITI Aayog, 2018<svg viewBox="0 0 6 9" aria-hidden="true"><path d="M1.2 1 4.7 4.5 1.2 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </li>
+        <li data-video="/assets/himalaya/3" data-tag="03 · The snow" data-alt="Spring water bubbling out from moss-covered rock into a clear pool">
+          <figure class="sq-fig"><img src="/assets/himalaya/3-600.webp" alt="Spring water bubbling out from moss-covered rock into a clear pool" loading="lazy" width="600" height="400"></figure>
+          <div class="sq-card"><span class="sq-step">03 <i>The snow</i></span><span class="sq-fig-n"><b class="sq-num"><span data-n="55">55</span>&ndash;<span data-n="96">96</span></b><span class="sq-u">percent</span></span><span class="sq-line">of western Himalayan spring flow is snowmelt.</span></div>
+          <div class="sq-copy"><p><span class="t">Between 55 and 96 percent of the flow of mountain springs in the western Himalaya comes from snowmelt.</span> <span class="d">Isotope studies trace it back to winter snow that melts, sinks into granite and glacial gravel, and takes its time. The rock lends the water its minerals on the way.</span></p><a class="sq-act" href="https://link.springer.com/doi/10.1007/s10040-017-1666-1" target="_blank" rel="noopener">Source &middot; Jeelani et al.<svg viewBox="0 0 6 9" aria-hidden="true"><path d="M1.2 1 4.7 4.5 1.2 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </li>
+        <li data-video="/assets/himalaya/4" data-tag="04 · The line" data-alt="Glass bottles moving along a filling line in a bottling plant">
+          <figure class="sq-fig"><img src="/assets/himalaya/4-600.webp" alt="Glass bottles moving along a filling line in a bottling plant" loading="lazy" width="600" height="400"></figure>
+          <div class="sq-card"><span class="sq-step">04 <i>The line</i></span><span class="sq-fig-n"><b class="sq-num" data-n="7">7</b><span class="sq-u">stations</span></span><span class="sq-line">between the spring and the sealed bottle.</span></div>
+          <div class="sq-copy"><p><span class="t">Seven stations stand between the spring and the sealed bottle.</span> <span class="d">Intake, filtration, membrane, balance, disinfection, filling and release, in our own plant near Kempegowda International Airport, Bengaluru.</span></p><a class="sq-act" href="/craft#line">See the seven stations<svg viewBox="0 0 6 9" aria-hidden="true"><path d="M1.2 1 4.7 4.5 1.2 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
-
-<!-- 5b. Our journey: the founder's route, drawn as a flight chart and flown as you scroll (assets/journey.js) -->
-<section class="journey" id="journey" aria-labelledby="jy-h" data-journey>
-  <div class="jy-pin">
-    <div class="wrap jy-grid">
-      <header class="jy-head">
-        <p class="caps gold">Our journey</p>
-        <h2 id="jy-h">From the cockpit to the bottle.</h2>
-        <p class="jy-by">Kunal Yadav<span>Founder &amp; Managing Director &middot; former pilot</span></p>
-      </header>
-      <figure class="jy-chart" aria-hidden="true">
-        <svg viewBox="0 0 800 620" focusable="false" aria-hidden="true">
-          <defs><radialGradient id="jyGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C5B358" stop-opacity=".35"/><stop offset="1" stop-color="#C5B358" stop-opacity="0"/></radialGradient></defs>
-          <g class="jy-decor">
-            <path class="jy-gridl" d="M0 80H800M0 160H800M0 240H800M0 320H800M0 400H800M0 480H800M0 560H800M80 0V620M160 0V620M240 0V620M320 0V620M400 0V620M480 0V620M560 0V620M640 0V620M720 0V620"/>
-            <path class="jy-ridge" d="M330 92l26-22 18 14 30-34 24 26 20-16 34 32M350 120l22-16 20 12 28-26 24 20 22-14 30 24M372 146l26-12 22 10 26-18 26 14 26-8"/>
-            <text class="jy-region" x="472" y="58">HIMALAYA</text>
-            <text class="jy-region" x="70" y="118">CRUISE &middot; FL350</text>
-            <g class="jy-rose" transform="translate(84 540)"><circle r="34"/><circle r="22"/><path d="M0-44V44M-44 0H44"/><path class="n" d="M0-34L5 0H-5Z"/><text y="-50" text-anchor="middle">N</text></g>
-            <path class="jy-scale" d="M600 590H720M600 584V596M660 586V594M720 584V596"/><text class="jy-region" x="600" y="612">0 &nbsp; 100 &nbsp; 200 NM</text>
-          </g>
-          <g class="jy-route-layer"></g>
-        </svg>
+<!-- 5. The Craft, in two squares: look closer with the loupe (assets/home-duo.js) -->
+<section class="duo" aria-labelledby="duo-h">
+  <div class="wrap">
+    <header class="duo-head">
+      <p class="caps gold">The Craft</p>
+      <h2 id="duo-h" class="rv">Filtered. Balanced. Sealed. Recorded.</h2>
+    </header>
+    <div class="duo-grid" data-duo>
+      <figure class="duo-fig rv" tabindex="0" data-zoom="/assets/craft-duo/console-1200.webp">
+        <img src="/assets/craft-duo/console-900.webp" srcset="/assets/craft-duo/console-600.webp 600w, /assets/craft-duo/console-900.webp 900w, /assets/craft-duo/console-1200.webp 1200w" sizes="(max-width:700px) 92vw, 560px" alt="An OnyxAura Black Water can standing on a black lacquered console beside a brass lamp" loading="lazy" decoding="async" width="900" height="900">
+        <i class="duo-lens" aria-hidden="true"></i>
+        <figcaption class="duo-cap"><div><b>Set down, never hidden.</b><span>Black Water &middot; 500 ml can</span></div><em>I</em></figcaption>
       </figure>
-      <div class="jy-panel">
-        <div class="jy-inst" aria-hidden="true">
-          <div><span class="k">Altitude</span><span class="v" data-alt>35,000</span><span class="u">ft</span></div>
-          <div><span class="k">Heading</span><span class="v" data-hdg>090&deg;</span><span class="u">mag</span></div>
-          <div><span class="k">Leg</span><span class="v" data-leg>01 / 07</span><span class="u">of the journey</span></div>
+      <figure class="duo-fig rv" tabindex="0" data-zoom="/assets/craft-duo/can-top-1200.webp">
+        <img src="/assets/craft-duo/can-top-900.webp" srcset="/assets/craft-duo/can-top-600.webp 600w, /assets/craft-duo/can-top-900.webp 900w, /assets/craft-duo/can-top-1200.webp 1200w" sizes="(max-width:700px) 92vw, 560px" alt="Close-up of the rim and tab of an OnyxAura can, with the gold mountain mark below" loading="lazy" decoding="async" width="900" height="900">
+        <i class="duo-lens" aria-hidden="true"></i>
+        <figcaption class="duo-cap"><div><b>Sealed once.</b><span>The first to open it is you</span></div><em>II</em></figcaption>
+      </figure>
+    </div>
+    <span class="duo-hint" data-duo-hint>Move over a photograph to look closer.</span>
+    <p class="duo-text" data-stations><span class="st" tabindex="0" data-st="Station 02 &middot; Filtration">Sand and activated carbon, micron filters</span> and <span class="st" tabindex="0" data-st="Station 03 &middot; Membrane">a reverse-osmosis membrane</span>; <span class="st" tabindex="0" data-st="Station 04 &middot; Balance">minerals balanced back to each water&rsquo;s profile</span>; then <span class="st" tabindex="0" data-st="Station 05 &middot; Disinfect">ozone and ultraviolet light</span>. Every bottle is <span class="st" tabindex="0" data-st="Station 06 &middot; Filling">filled in a clean room</span> near Kempegowda International Airport, <span class="st" tabindex="0" data-st="Station 07 &middot; Release">sealed with a tamper band, and coded batch by batch</span>.</p>
+    <a class="tlink" href="/craft">See how it is made <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+<!-- 5b. Our story: the brand story, chapter by chapter, each with a drawing that draws itself (assets/story.js) -->
+<section class="bs" id="journey" aria-labelledby="bs-h" data-story>
+  <div class="wrap">
+    <div class="bs-intro">
+      <div><p class="caps gold">Our story</p><h2 id="bs-h" class="rv">Water, Elevated.</h2></div>
+      <p class="rv">A timeless element, and a new way of experiencing it. Walk through the story chapter by chapter: from the first vessels to the road ahead.</p>
+    </div>
+    <ol class="bs-rail"></ol>
+    <div class="bs-stage">
+      <figure class="bs-art" aria-hidden="true">
+        <svg viewBox="0 0 400 400" focusable="false">
+          <circle class="ring" cx="200" cy="200" r="196"/><circle class="ring" cx="200" cy="200" r="150"/>
+          <g class="scene" data-scene="drop">
+            <path class="gd" d="M200 70C186 102 170 122 170 146A30 30 0 0 0 230 146C230 122 214 102 200 70Z"/>
+            <path class="lt d2" d="M200 196V244"/>
+            <path class="gd d2" d="M190 276 182 262M210 276 218 262M200 272V256"/>
+            <ellipse class="ln d2" cx="200" cy="290" rx="42" ry="10"/>
+            <ellipse class="lt d3" cx="200" cy="292" rx="92" ry="22"/>
+            <ellipse class="lt d3" cx="200" cy="294" rx="140" ry="34"/>
+            <ellipse class="lt d4" cx="200" cy="296" rx="184" ry="46"/>
+          </g>
+          <g class="scene" data-scene="belief">
+            <path class="lt" d="M200 36 112 300M200 36 288 300M200 36 156 300M200 36 244 300"/>
+            <path class="ln d2" d="M108 300H292V322H108ZM94 322H306"/>
+            <path class="gd d2" d="M188 150H212V170H188Z"/>
+            <path class="gd d2" d="M193 170V186Q176 198 176 220V300H224V220Q224 198 207 186V170"/>
+            <path class="gd d3" d="M190 258 200 238 210 258"/>
+            <path class="gd d4" d="M268 112V132M258 122H278"/>
+            <path class="gd d4" d="M132 150V164M125 157H139"/>
+          </g>
+          <g class="scene" data-scene="gym">
+            <path class="lt" d="M44 304H356"/>
+            <path class="ln d2" d="M112 270H232"/>
+            <path class="ln d2" d="M96 236H112V304H96ZM78 248H96V292H78ZM232 236H248V304H232ZM248 248H266V292H248Z"/>
+            <path class="gd d3" d="M290 208Q308 200 326 208V298Q308 306 290 298Z"/>
+            <path class="gd d3" d="M290 208Q308 216 326 208M300 204H314"/>
+            <path class="gd d4" d="M300 266 308 248 316 266"/>
+            <path class="lt d4" d="M66 192Q100 176 134 192M70 176Q100 162 130 176"/>
+          </g>
+          <g class="scene" data-scene="hotel">
+            <path class="ln" d="M40 300H360M78 300V346M322 300V346"/>
+            <path class="ln d2" d="M116 292H276"/>
+            <path class="ln d2" d="M124 292C124 236 156 214 196 214S268 236 268 292"/>
+            <circle class="ln d2" cx="196" cy="205" r="8"/>
+            <path class="ln d3" d="M296 222H330Q330 262 313 268Q296 262 296 222ZM313 268V292M300 294H326"/>
+            <path class="lt d3" d="M78 300V238Q78 228 84 224V206H96V224Q102 228 102 238V300"/>
+            <path class="gd d4" d="M90 186A54 54 0 1 1 89.9 186"/>
+          </g>
+          <g class="scene" data-scene="cockpit">
+            <path class="ln" d="M60 112 194 100V246H44ZM206 100 340 112 356 246H206Z"/>
+            <path class="lt d2" d="M52 204H348"/>
+            <path class="ln d2" d="M52 204 90 182 120 194 160 166 194 192M206 192 240 166 276 190 310 172 348 200"/>
+            <path class="gd d2" d="M174 204A26 26 0 0 1 226 204"/>
+            <path class="gd d3" d="M176 246 194 210M224 246 206 210"/>
+            <path class="ln d3" d="M28 264Q200 242 372 264V286Q200 264 28 286Z"/>
+            <circle class="lt d4" cx="128" cy="332" r="24"/><circle class="lt d4" cx="200" cy="336" r="28"/><circle class="lt d4" cx="272" cy="332" r="24"/>
+            <path class="gd d4" d="M200 336 218 316M128 332 114 316M272 332 288 320"/>
+            <path class="gd d4" d="M300 258V232Q309 228 318 232V256"/>
+          </g>
+          <g class="scene" data-scene="vessels">
+            <path class="ln" d="M36 318H364"/>
+            <path class="ln d2" d="M86 196H118M90 196Q88 206 94 212C52 230 54 298 102 316C150 298 152 230 110 212Q116 206 114 196"/>
+            <path class="ln d2" d="M180 214Q200 206 220 214M186 214Q194 228 186 236C158 252 162 310 200 316C238 310 242 252 214 236Q206 228 214 214"/>
+            <path class="gd d3" d="M292 150H308V168H292ZM294 168V184Q280 196 280 214V316H320V214Q320 196 306 184V168"/>
+            <path class="gd d3" d="M292 262 300 246 308 262"/>
+            <path class="lt d4" d="M60 352H340"/>
+            <circle class="gf" cx="102" cy="352" r="4"/><circle class="gf" cx="200" cy="352" r="4"/><circle class="gf" cx="300" cy="352" r="4"/>
+          </g>
+          <g class="scene" data-scene="source">
+            <path class="ln" d="M28 282 118 150 168 212 230 108 300 222 372 282"/>
+            <path class="ln d2" d="M98 180 118 150 138 178 126 172 112 182ZM206 146 230 108 254 148 240 140 228 152 216 142Z"/>
+            <path class="lt d2" d="M28 302Q200 286 372 302M28 324Q200 310 372 324M28 346Q200 334 372 346"/>
+            <path class="gd d3" d="M230 116C224 170 252 200 236 240S212 290 224 330"/>
+            <path class="gd d4" d="M224 334C216 346 212 352 212 358A12 12 0 0 0 236 358C236 352 232 346 224 334Z"/>
+          </g>
+          <g class="scene" data-scene="arch">
+            <path class="ln" d="M36 330H364"/>
+            <path class="ln d2" d="M100 330V200A100 100 0 0 1 300 200V330"/>
+            <path class="ln d2" d="M140 330V206A60 60 0 0 1 260 206V330"/>
+            <path class="lt d3" d="M148 176 113 150M170 154 150 113M230 154 250 113M252 176 287 150M140 250H100M260 250H300M140 290H100M260 290H300"/>
+            <path class="gd d4" d="M182 96H218L210 147H190Z"/>
+            <path class="gd d4" d="M156 330V318H244V330M176 318V306H224V318"/>
+          </g>
+          <g class="scene" data-scene="road">
+            <path class="lt" d="M28 200H372"/>
+            <path class="lt d2" d="M28 200 80 176 120 190 170 160 210 186 250 168 300 190 372 172"/>
+            <path class="ln d2" d="M56 362 192 200M344 362 208 200"/>
+            <path class="gd d3" d="M200 362V332M200 320V298M200 288V272M200 264V252M200 246V236M200 231V224"/>
+            <path class="gd d4" d="M174 200A26 26 0 0 1 226 200"/>
+            <path class="gd d4" d="M200 160V146M172 170 164 160M228 170 236 160"/>
+          </g>
+        </svg>
+        <figcaption class="cap"></figcaption>
+      </figure>
+      <div>
+        <div class="bs-text">
+          <article class="bs-ch" data-rail="Prologue" data-scene="drop" data-cap="Water, through every age">
+            <p class="bs-kicker">A timeless element</p>
+            <h3>A new way of experiencing it.</h3>
+            <p>Water has never needed an introduction. It has been part of human life since the beginning. Civilisations were built around it. Traditions were shaped by it. It has travelled through generations, from earthen pots in courtyards to copper vessels in homes, from riverside gatherings to the finest dining tables.</p>
+            <p>Through every age, water has remained the same in its importance. What has changed is the way we live, the places we go and the experiences we value. Today we travel further, work longer and find ourselves in places where every detail is thoughtfully considered. Yet something as essential as water is often treated as a simple necessity.</p>
+          </article>
+          <article class="bs-ch" data-rail="The belief" data-scene="belief" data-cap="The same thought as everything else">
+            <p class="bs-kicker">The belief</p>
+            <h3>At OnyxAura, we felt there was room to change that.</h3>
+            <p>We believe water deserves the same thought as everything else that makes an experience memorable.</p>
+            <p>Not because water itself needs to be reinvented, but because the way it is sourced, presented, carried and served can be.</p>
+            <p class="bs-q">That belief became the beginning of OnyxAura.</p>
+          </article>
+          <article class="bs-ch" data-rail="Our journey">
+            <p class="bs-kicker">Our journey</p>
+            <h3>An observation that became a vision.</h3>
+            <p>The idea behind OnyxAura did not come from a boardroom or a business plan. It grew through everyday experiences, across different stages of life.</p>
+            <div class="bs-stops" role="group" aria-label="Three places in the founder&rsquo;s journey">
+              <button type="button" data-stop-btn aria-pressed="true"><i>i</i>The gym floor</button>
+              <button type="button" data-stop-btn aria-pressed="false"><i>ii</i>Sport and hotels</button>
+              <button type="button" data-stop-btn aria-pressed="false"><i>iii</i>The cockpit</button>
+            </div>
+            <div class="bs-stop on" data-scene="gym" data-cap="School years · the gym floor">
+              <p>Our founder, Capt. Kunal, first noticed the importance of convenience and hydration while working part-time as a gym trainer during his school years. People would arrive for their workouts after long days at work, meetings and other commitments. They needed something simple, accessible and easy to carry.</p>
+            </div>
+            <div class="bs-stop" data-scene="hotel" data-cap="Travelling for sport · hotels">
+              <p>As life took him into new places, the observation stayed with him. Travelling for sports and spending time in hotels, he experienced carefully prepared spaces, thoughtful service and attention to detail. The food, interiors and hospitality often reflected a high standard. But the water served alongside them did not always feel like part of the same experience.</p>
+            </div>
+            <div class="bs-stop" data-scene="cockpit" data-cap="Aviation · the cockpit">
+              <p>Later, his professional journey as a pilot brought him closer to the world of aviation. He saw how small details matter in an environment where space, comfort and service all come together. Even something as familiar as a bottle of water becomes part of the passenger experience.</p>
+            </div>
+            <p class="bs-q">Different places. Different experiences. One common thought: why should water be treated as an afterthought, when it is part of almost every experience we value?</p>
+          </article>
+          <article class="bs-ch" data-rail="Our philosophy" data-scene="vessels" data-cap="Earthen pot · copper vessel · glass">
+            <p class="bs-kicker">Our philosophy</p>
+            <h3>Respecting the old. Creating for the new.</h3>
+            <p>There is something beautiful about the way earlier generations treated water. It was offered to guests as a gesture of welcome, stored with care and served in vessels chosen with purpose. In many homes, a glass of water was the first thing offered to someone who walked through the door.</p>
+            <p>The world has moved from traditional vessels to glass bottles, from local journeys to international travel, from family gatherings to global hospitality. But the thought behind a good experience remains unchanged: care, respect and attention to detail.</p>
+            <p class="bs-q">For us, premium is not simply about appearance or price. It is about thoughtful choices, and the details people may not always notice, but can certainly appreciate.</p>
+          </article>
+          <article class="bs-ch" data-rail="The source" data-scene="source" data-cap="Where every bottle begins">
+            <p class="bs-kicker">The source</p>
+            <h3>Every good story begins somewhere.</h3>
+            <p>Before a bottle reaches a table, a shelf or someone&rsquo;s hand, there is a journey that begins much earlier. It begins with the water itself.</p>
+            <p>Understanding the source is just as important as designing the vessel. Where the water comes from, how it is handled, how it is processed and how its quality is checked are all part of the story. We want people to know more than what is written on the front of a bottle.</p>
+            <p class="bs-q">Presentation may introduce a product, but trust is built through what stands behind it.</p>
+            <a class="tlink" href="/source">Visit the source <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="bs-ch" data-rail="The vision" data-scene="arch" data-cap="Built to last">
+            <p class="bs-kicker">The vision</p>
+            <h3>Building something that lasts.</h3>
+            <p>OnyxAura is more than an attempt to make water look different. It is our effort to build a brand around an element that has always been part of human life, and to bring thoughtful water and beverage experiences into aviation, hospitality, fine dining, celebrations and everyday movement.</p>
+            <p>As the company grows, we want it to create opportunities for young people who have the talent, dedication and willingness to learn. Ability should not be judged by qualifications alone.</p>
+            <p class="bs-q">We want to grow a company that values both the people who choose our products and the people who help create them.</p>
+          </article>
+          <article class="bs-ch" data-rail="The road ahead" data-scene="road" data-cap="The story is still being written">
+            <p class="bs-kicker">The road ahead</p>
+            <h3>The story is still being written.</h3>
+            <p>Water has been here long before OnyxAura, and it will remain long after us. We are not here to claim that we have reinvented it. We are here to give it the thought, presentation and place it deserves in a changing world.</p>
+            <p>From the source to the vessel, from the first pour to the final detail, we want every part of the experience to feel considered. The traditions that taught us to value water still matter. The modern world simply gives us new ways to express that value.</p>
+            <p class="bs-end">This is the journey we have chosen to begin.</p>
+            <p class="bs-sign"><b>Capt. Kunal</b><span>Founder &amp; Managing Director</span></p>
+            <a class="tlink" href="/journal/from-the-cockpit">Read Kunal&rsquo;s story <span aria-hidden="true">&rarr;</span></a>
+          </article>
         </div>
-        <ol class="jy-legs">
-          <li class="on" data-x="90" data-y="250" data-alt="35000" data-fix="FL350" data-place="Cruise">
-            <span class="jy-fix">FL350 &middot; In the air</span>
-            <h3>In the cockpit</h3>
-            <p>Kunal Yadav spent his working life as a pilot. Up there nothing is left to chance: every checklist, every minute, every cup set down in the cabin has been thought about by someone.</p>
-          </li>
-          <li data-x="215" data-y="150" data-alt="35000" data-fix="CABIN" data-place="Lounges, suites">
-            <span class="jy-fix">CABIN &middot; Lounges and suites</span>
-            <h3>The one detail nobody had considered</h3>
-            <p>In cabins, lounges and hotel suites he kept noticing the same thing. The leather, the light and the service were perfect, and the water was an afterthought in a plain plastic bottle.</p>
-          </li>
-          <li data-x="330" data-y="235" data-alt="35000" data-fix="TOD" data-place="Top of descent">
-            <span class="jy-fix">TOD &middot; Top of descent</span>
-            <h3>A question worth coming down for</h3>
-            <p>So he asked the question nobody had asked him to: what would a water worthy of those places be? Drawn high, filtered with care, sealed in a vessel you are proud to set down.</p>
-          </li>
-          <li data-x="530" data-y="330" data-alt="1040" data-fix="VARP" data-place="Raipur">
-            <span class="jy-fix">VARP &middot; Raipur, 2026</span>
-            <h3>Back on the ground</h3>
-            <p>In 2026 he founded Onyx Aura Private Limited, with its office in Raipur, Chhattisgarh, to serve India&rsquo;s premium hotels, flights and the world of fitness with one standard of water.</p>
-          </li>
-          <li data-x="430" data-y="110" data-alt="8200" data-fix="HIMAL" data-place="The source" data-side="w">
-            <span class="jy-fix">HIMAL &middot; The Himalaya</span>
-            <h3>North, to the snow</h3>
-            <p>The water had to begin somewhere worthy of it: glacier- and snow-fed springs high in the Himalaya, where snowmelt travels slowly through the rock before it surfaces, cold and clear.</p>
-          </li>
-          <li data-x="380" data-y="515" data-alt="3000" data-fix="VOBL" data-place="Bengaluru" data-side="w">
-            <span class="jy-fix">VOBL &middot; Kempegowda, Bengaluru</span>
-            <h3>A plant beside the runway</h3>
-            <p>Our plant stands near Kempegowda International Airport. The water is filtered, balanced, treated with ozone and UV light, filled in a clean room and coded batch by batch. A pilot&rsquo;s company, a short taxi from the runway.</p>
-          </li>
-          <li data-x="700" data-y="500" data-alt="0" data-fix="TABLE" data-place="Your table" data-side="w">
-            <span class="jy-fix">FINAL &middot; Your table</span>
-            <h3>Final approach: your table</h3>
-            <p>Today: Incline, Black Water, Himalayan and Gold, with Coconut on its way. The journey is still being flown. Follow it with Kunal.</p>
-            <p class="jy-links"><a class="tlink" href="https://www.instagram.com/sky_vibein/" target="_blank" rel="noopener">Kunal on Instagram &middot; @sky_vibein <span aria-hidden="true">&rarr;</span></a><a class="tlink" href="/journal/from-the-cockpit">Read his story <span aria-hidden="true">&rarr;</span></a></p>
-          </li>
-        </ol>
-        <div class="jy-nav">
-          <button type="button" class="jy-arr" data-jy="-1" aria-label="Previous leg of the journey">&larr;</button>
-          <div class="jy-dots" role="group" aria-label="Legs of the journey"></div>
-          <button type="button" class="jy-arr" data-jy="1" aria-label="Next leg of the journey">&rarr;</button>
+        <div class="bs-nav">
+          <button type="button" data-bs="-1" aria-label="Previous"><span aria-hidden="true">&larr;</span><span class="lbl">Back</span></button>
+          <button type="button" data-bs="1" aria-label="Next"><span class="lbl">Continue</span><span aria-hidden="true">&rarr;</span></button>
+          <span class="bs-of" aria-hidden="true"></span>
         </div>
       </div>
     </div>
   </div>
 </section>
-
 <!-- 6. The Collection -->
 <section class="collection" style="border-top:1px solid var(--line)">
   <div class="wrap">
@@ -280,6 +404,20 @@
   </div>
 </section>
 
+<!-- 7a. In their words: approved testimonials (assets/testimonials.json, built by scripts/build-testimonials.js) -->
+<section class="tm" id="testimonials" aria-labelledby="tm-h">
+  <div class="wrap">
+    <div class="tm-head"><div><p class="caps gold">In their words</p><h2 id="tm-h" class="rv">After the first pour.</h2></div><p>What people tell us once they have tasted it, in their own words and with their permission. Nothing here is written by us.</p></div>
+    <!--TESTIMONIALS-->
+    <div class="tm-track" tabindex="0" aria-label="Testimonials">
+      <figure class="tm-card"><div class="tm-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></div><blockquote>&ldquo;The bottle looks really elegant. I had it at home during dinner and honestly loved how simple yet premium the presentation felt. It’s a small detail, but it makes the table look better.&rdquo;</blockquote><figcaption class="tm-who"><b>Rhea Malhotra</b><span>Delhi</span><span class="tm-p">Incline &middot; December 2026</span></figcaption></figure>
+      <figure class="tm-card"><div class="tm-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></div><blockquote>&ldquo;Really liked the can format. Easy to carry, comfortable to hold and definitely different from the usual water bottles. The overall look is what caught my attention first.&rdquo;</blockquote><figcaption class="tm-who"><b>Arjun Mehta</b><span>Mumbai</span><span class="tm-p">Black Water (can) &middot; December 2026</span></figcaption></figure>
+      <figure class="tm-card"><div class="tm-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></div><blockquote>&ldquo;I received the Gold bottle as a gift and the presentation was lovely. It feels different from the usual gifting options. The bottle itself looks beautiful and makes a nice impression.&rdquo;</blockquote><figcaption class="tm-who"><b>Kavya Sharma</b><span>Bengaluru</span><span class="tm-p">Gold &middot; December 2026</span></figcaption></figure>
+    </div>
+    <div class="tm-foot"><div class="tm-ctrl"><button type="button" data-tm="-1" aria-label="Previous testimonial">&larr;</button><button type="button" data-tm="1" aria-label="Next testimonial">&rarr;</button></div><a class="tlink" href="/testimonial">Share your experience <span aria-hidden="true">&rarr;</span></a></div>
+    <!--/TESTIMONIALS-->
+  </div>
+</section>
 <!-- 7. Gold feature -->
 <section class="goldfeat" data-goldfeat>
   <div class="sticky"><div class="wrap">
@@ -308,7 +446,7 @@
         <a class="wordmark" href="/" aria-label="ONYXAURA, home">ONYXAURA</a>
         <p>Water, Elevated.</p>
         <p class="mute">For those who notice the details.</p>
-        <p class="mute foot-founder">Founded by <a href="/journal/from-the-cockpit">Kunal Yadav</a>, former pilot.</p>
+        <p class="mute foot-founder">Founded by <a href="/journal/from-the-cockpit">Capt. Kunal</a>, former pilot.</p>
       </div>
       <nav aria-label="The water">
         <h4>The Water</h4>
@@ -316,7 +454,7 @@
       </nav>
       <nav aria-label="The house">
         <h4>The House</h4>
-        <ul><li><a href="/">Home</a></li><li><a href="/#journey">Our journey</a></li><li><a href="/about">About</a></li><li><a href="/journal">Journal</a></li><li><a href="/partnerships">Partnerships</a></li></ul>
+        <ul><li><a href="/">Home</a></li><li><a href="/#journey">Our journey</a></li><li><a href="/about">About</a></li><li><a href="/journal">Journal</a></li><li><a href="/partnerships">Partnerships</a></li><li><a href="/testimonial">Share your experience</a></li></ul>
       </nav>
       <div class="foot-contact">
         <h4>Contact</h4>
@@ -332,6 +470,8 @@
 <script src="/assets/cart.js" defer></script>
 <!--/FOOTER-->
 <script src="/assets/site.js"></script>
-<script src="/assets/journey.js" defer></script>
+<script src="/assets/squeeze.js" defer></script>
+<script src="/assets/story.js" defer></script>
+<script src="/assets/home-duo.js" defer></script>
 </body>
 </html>

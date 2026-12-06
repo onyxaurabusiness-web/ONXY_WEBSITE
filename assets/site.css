@@ -1,33 +1,33 @@
 /* ONYXAURA — Onyx Aura Editorial System */
 :root{
   --obsidian:#070707; --charcoal:#1A1A1A; --ivory:#F4F1EC; --gold:#C5B358;
-  --line:rgba(244,241,236,.12); --mute:rgba(244,241,236,.62); --edge:80px;
+  --line:rgba(244,241,236,.12); --mute:rgba(244,241,236,.72); --edge:80px;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{margin:0;padding:0;box-sizing:border-box;border-radius:0}
 html{scroll-behavior:smooth;background:var(--obsidian)}
-body{background:var(--obsidian);color:var(--ivory);font-family:'Hanken Grotesk',sans-serif;font-weight:300;font-size:16px;line-height:1.6;letter-spacing:.01em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--obsidian);color:var(--ivory);font-family:'Hanken Grotesk',sans-serif;font-weight:400;font-size:17px;line-height:1.65;letter-spacing:.01em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--gold);color:var(--obsidian)}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--edge)}
 .serif{font-family:'Bodoni Moda',serif;font-weight:400}
-.caps{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:16px}
-.small{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.caps{font-size:13.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:16px}
+.small{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
 .gold{color:var(--gold)}
 .mute{color:var(--mute)}
 h1,h2,h3{font-family:'Bodoni Moda',serif;font-weight:400}
 h1{font-size:clamp(46px,7vw,92px);line-height:.98;letter-spacing:-.015em}
 h2{font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.01em}
 h3{font-size:clamp(22px,2.2vw,30px);line-height:1.2}
-p.lead{font-size:18px;line-height:1.7;max-width:56ch;color:rgba(244,241,236,.82)}
+p.lead{font-size:19px;line-height:1.7;max-width:56ch;color:rgba(244,241,236,.82)}
 p{max-width:65ch}
 section{padding:clamp(80px,12vw,160px) 0}
 .rule{height:1px;background:var(--line);border:0}
 
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 34px;font:600 12px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border:1px solid var(--ivory);transition:background .5s var(--ease),color .5s var(--ease),border-color .5s}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 34px;font:600 13.5px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border:1px solid var(--ivory);transition:background .5s var(--ease),color .5s var(--ease),border-color .5s}
 .btn.primary{background:var(--ivory);color:var(--obsidian)}
 .btn.primary:hover{background:var(--gold);border-color:var(--gold)}
 .btn.ghost{background:transparent;color:var(--ivory)}
@@ -61,26 +61,26 @@ section{padding:clamp(80px,12vw,160px) 0}
 .door::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .7s var(--ease)}
 .door:hover::after{width:100%}
 .door .num{font-family:'Bodoni Moda',serif;font-size:15px;color:var(--gold);letter-spacing:.2em}
-.door p{margin-top:18px;color:var(--mute);font-size:15px}
+.door p{margin-top:18px;color:var(--mute);font-size:16px}
 .door .go{margin-top:36px}
 .card{background:var(--charcoal);border:1px solid #262626;padding:36px 32px}
 .card h3{margin-bottom:14px}
-.card p{color:var(--mute);font-size:15px}
+.card p{color:var(--mute);font-size:16px}
 .list{list-style:none;border-top:1px solid var(--line)}
 .list li{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:56px 1fr;gap:12px}
 .list li .n{font-family:'Bodoni Moda',serif;color:var(--gold);font-size:15px;letter-spacing:.15em;padding-top:2px}
 .list li b{font-weight:500;color:var(--ivory)}
-.list li span.d{display:block;color:var(--mute);font-size:15px}
+.list li span.d{display:block;color:var(--mute);font-size:16px}
 .quote{font-family:'Bodoni Moda',serif;font-size:clamp(26px,3.4vw,46px);line-height:1.22;letter-spacing:-.005em;max-width:24ch}
 .quote.wide{max-width:30ch}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
 .frame{background:#000;border:1px solid var(--line);overflow:hidden}
 .frame img{width:100%;height:auto}
-table.spec{width:100%;border-collapse:collapse;font-size:14px}
-table.spec th{font:600 11px 'Hanken Grotesk';letter-spacing:.2em;text-transform:uppercase;text-align:left;color:var(--gold);padding:16px 14px 16px 0;border-bottom:1px solid var(--line)}
+table.spec{width:100%;border-collapse:collapse;font-size:16px}
+table.spec th{font:600 13px 'Hanken Grotesk';letter-spacing:.2em;text-transform:uppercase;text-align:left;color:var(--gold);padding:16px 14px 16px 0;border-bottom:1px solid var(--line)}
 table.spec td{padding:20px 14px 20px 0;border-bottom:1px solid var(--line);vertical-align:top;color:rgba(244,241,236,.85)}
 table.spec td:first-child{font-family:'Bodoni Moda',serif;font-size:20px;color:var(--ivory)}
-.note{border-left:1px solid var(--gold);padding:6px 0 6px 20px;color:var(--mute);font-size:14px;max-width:60ch}
+.note{border-left:1px solid var(--gold);padding:6px 0 6px 20px;color:var(--mute);font-size:16px;max-width:60ch}
 
 /* personalised banner */
 .for-bar{display:none;position:relative;z-index:49;background:var(--charcoal);border-bottom:1px solid var(--line);text-align:center;padding:10px 20px;margin-top:84px}
@@ -96,7 +96,7 @@ table.spec td:first-child{font-family:'Bodoni Moda',serif;font-size:20px;color:v
 .field textarea{resize:vertical;min-height:90px}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--gold)}
 .seg{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--line)}
-.seg button{flex:1 1 auto;background:transparent;border:0;border-right:1px solid var(--line);color:var(--mute);font:600 11px 'Hanken Grotesk';letter-spacing:.18em;text-transform:uppercase;padding:18px 20px;cursor:pointer;transition:all .4s}
+.seg button{flex:1 1 auto;background:transparent;border:0;border-right:1px solid var(--line);color:var(--mute);font:600 13px 'Hanken Grotesk';letter-spacing:.18em;text-transform:uppercase;padding:18px 20px;cursor:pointer;transition:all .4s}
 .seg button:last-child{border-right:0}
 .seg button:hover{color:var(--ivory)}
 .seg button.on{background:var(--ivory);color:var(--obsidian)}
@@ -141,14 +141,14 @@ table.spec td:first-child{font-family:'Bodoni Moda',serif;font-size:20px;color:v
 .pnav{display:flex;flex:1;justify-content:space-between;align-items:stretch;align-self:stretch}
 .mn{display:flex;list-style:none;align-items:stretch;gap:2px}
 .mi{position:relative;display:flex;align-items:center}
-.mt{display:flex;align-items:center;height:100%;font:600 12px/16px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:0 14px;opacity:.8;transition:opacity .4s,color .4s;white-space:nowrap}
+.mt{display:flex;align-items:center;height:100%;font:600 13.5px/16px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:0 14px;opacity:.8;transition:opacity .4s,color .4s;white-space:nowrap}
 .mi:hover>.mt,.mi:focus-within>.mt,.mi[data-current]>.mt,.mi.open>.mt{opacity:1;color:var(--gold)}
 .mt.gold-link{color:var(--gold);opacity:1}
 .mc{width:14px;height:100%;margin-left:-12px;background:none;border:0;cursor:pointer;position:relative;color:var(--ivory)}
 .mc::before{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translate(-50%,-70%) rotate(45deg);transition:transform .4s var(--ease);opacity:.6}
 .mi:hover>.mc::before,.mi.open>.mc::before{transform:translate(-50%,-30%) rotate(225deg);opacity:1}
 .mn.aside{gap:6px}
-.mn.aside .mt{font-size:11px;letter-spacing:.18em}
+.mn.aside .mt{font-size:13px;letter-spacing:.18em}
 .mt.enquire{height:auto;padding:12px 20px;border:1px solid rgba(244,241,236,.55);opacity:1;margin-left:8px;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s}
 .mi:hover>.mt.enquire,.mt.enquire:hover{background:var(--ivory);color:var(--obsidian);border-color:var(--ivory)}
 
@@ -160,16 +160,16 @@ table.spec td:first-child{font-family:'Bodoni Moda',serif;font-size:20px;color:v
 .mp .feat::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .7s var(--ease)}
 .mp .feat:hover::after{width:100%}
 .mp .feat b{font:400 clamp(22px,1.9vw,28px)/1.15 'Bodoni Moda',serif}
-.mp .feat span:last-child{font-size:14px;color:var(--mute);line-height:1.5}
+.mp .feat span:last-child{font-size:16px;color:var(--mute);line-height:1.5}
 .mp ul{list-style:none;background:var(--obsidian);display:flex;flex-direction:column}
 .mp ul li a{display:block;padding:18px 28px;border-bottom:1px solid var(--line);transition:background .4s}
 .mp ul li:last-child a{border-bottom:0}
 .mp ul li a b{display:block;font:500 15px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.02em;transition:color .4s}
-.mp ul li a span{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.mp ul li a span{display:block;font-size:15px;color:var(--mute);margin-top:3px}
 .mp ul li a:hover{background:var(--charcoal)}
 .mp ul li a:hover b,.mp .goldrow b{color:var(--gold)}
 
-.menu-btn{display:none;background:none;border:0;color:var(--ivory);font:600 12px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;align-items:center;gap:12px;padding:10px 0}
+.menu-btn{display:none;background:none;border:0;color:var(--ivory);font:600 13.5px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;align-items:center;gap:12px;padding:10px 0}
 .menu-btn i{position:relative;display:block;width:24px;height:12px}
 .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}
 .menu-btn i::before{top:2px}
@@ -201,10 +201,10 @@ table.spec td:first-child{font-family:'Bodoni Moda',serif;font-size:20px;color:v
 .foot .wordmark{display:block;width:fit-content;font-size:20px;letter-spacing:.28em;transition:color .4s}
 .foot .wordmark:hover{color:var(--gold)}
 .foot-brand p{margin:14px 0 0;font:italic 400 clamp(17px,2.1vh,20px)/1.35 'Bodoni Moda',serif;color:var(--ivory)}
-.foot-brand p.mute{margin-top:8px;font:300 13px/1.6 'Hanken Grotesk',sans-serif;font-style:normal;letter-spacing:.02em;color:var(--mute)}
-.foot h4{font:600 10px 'Hanken Grotesk',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.foot-brand p.mute{margin-top:8px;font:300 15px/1.6 'Hanken Grotesk',sans-serif;font-style:normal;letter-spacing:.02em;color:var(--mute)}
+.foot h4{font:600 13px 'Hanken Grotesk',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .foot ul{list-style:none}
-.foot li{margin-bottom:8px;font-size:14px;line-height:1.4}
+.foot li{margin-bottom:8px;font-size:16px;line-height:1.4}
 .foot li:last-child{margin-bottom:0}
 .foot li a{color:var(--mute);background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:color .4s,background-size .6s var(--ease)}
 .foot li a:hover{color:var(--ivory);background-size:100% 1px}
@@ -220,7 +220,7 @@ table.spec td:first-child{font-family:'Bodoni Moda',serif;font-size:20px;color:v
   .mn,.mn.aside{flex-direction:column;align-items:stretch;gap:0}
   .mn.aside{margin-top:26px;padding-top:12px;border-top:1px solid var(--line)}
   .mi{flex-wrap:wrap;border-bottom:1px solid var(--line)}
-  .mt,.mn.aside .mt{height:auto;padding:18px 0;font-size:13px;flex:1}
+  .mt,.mn.aside .mt{height:auto;padding:18px 0;font-size:15px;flex:1}
   .mc{width:52px;height:60px;margin:0}
   .mc::before{width:7px;height:7px}
   .mt.enquire{margin:16px 0 0;text-align:center;justify-content:center;padding:18px 20px;flex:1}
@@ -238,7 +238,7 @@ table.spec td:first-child{font-family:'Bodoni Moda',serif;font-size:20px;color:v
   .pnav .menu-art{display:none;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:auto;padding-top:22px}
   .menu-art svg{flex:none;height:min(17vh,124px);width:auto}
   .menu-art p{font:italic 400 clamp(22px,6vw,30px)/1.2 'Bodoni Moda',serif;color:var(--ivory);max-width:11ch}
-  .menu-art small{display:block;margin-top:12px;font:600 10px/1.6 'Hanken Grotesk',sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+  .menu-art small{display:block;margin-top:12px;font:600 13px/1.6 'Hanken Grotesk',sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 }
 .menu-art{display:none}
 @media(max-width:1180px) and (min-height:640px){.pnav .menu-art{display:flex}}
@@ -246,15 +246,15 @@ table.spec td:first-child{font-family:'Bodoni Moda',serif;font-size:20px;color:v
 .menu-art path.g{stroke:var(--gold)}
 .nav.open .menu-art path{stroke-dashoffset:0}
 
-/* ---------- header cart: only in the shop (collection, product, checkout, order) ---------- */}
+/* ---------- header cart: only in the shop (collection, product, checkout, order) ---------- */
 
 /* ---------- header cart ---------- */
 .nav .brand{order:1}.pnav{order:2}
-.cart-btn{order:3;flex:none;display:none;align-items:center;gap:10px;font:600 12px/16px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:12px 0 12px 6px;opacity:.85;text-shadow:0 1px 14px rgba(0,0,0,.55);transition:opacity .4s,color .4s}
+.cart-btn{order:3;flex:none;display:none;align-items:center;gap:10px;font:600 13.5px/16px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:12px 0 12px 6px;opacity:.85;text-shadow:0 1px 14px rgba(0,0,0,.55);transition:opacity .4s,color .4s}
 body[data-page="collection"] .cart-btn,body[data-page="checkout"] .cart-btn,body[data-page="order"] .cart-btn{display:inline-flex}
 .cart-btn:hover{opacity:1;color:var(--gold)}
 .cart-btn .ci{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.cart-btn .cc{min-width:20px;height:20px;padding:0 5px;display:inline-grid;place-items:center;background:var(--gold);color:var(--obsidian);font-size:11px;letter-spacing:0;line-height:1;text-shadow:none}
+.cart-btn .cc{min-width:20px;height:20px;padding:0 5px;display:inline-grid;place-items:center;background:var(--gold);color:var(--obsidian);font-size:13px;letter-spacing:0;line-height:1;text-shadow:none}
 .cart-btn .cc[hidden]{display:none}
 html.drawer-lock{overflow:hidden}
 @media(max-width:1180px){.cart-btn{margin-left:auto;padding-left:0}.menu-btn{order:4}}
@@ -270,11 +270,11 @@ html.drawer-lock{overflow:hidden}
 }
 @media(min-width:1180.02px) and (max-width:1250px){
   .wordmark{font-size:15px;letter-spacing:.12em}
-  .mt{padding:0 6px;font-size:11px;letter-spacing:.1em}
-  .mn.aside .mt{font-size:10px;letter-spacing:.1em}
+  .mt{padding:0 6px;font-size:13px;letter-spacing:.1em}
+  .mn.aside .mt{font-size:13px;letter-spacing:.1em}
   .mt.enquire{padding:10px 11px;margin-left:2px}
   .mc{margin-left:-9px}
-  .cart-btn{font-size:11px;letter-spacing:.1em}
+  .cart-btn{font-size:13px;letter-spacing:.1em}
 }
 /* phones: the mark and two icons, no words */
 @media(max-width:640px){
@@ -294,7 +294,7 @@ html.drawer-lock{overflow:hidden}
 @media(max-width:640px),(max-height:560px){
   .foot h4{display:none}
   .foot ul{display:flex;flex-wrap:wrap;gap:4px 16px}
-  .foot li{margin:0;font-size:13px}
+  .foot li{margin:0;font-size:15px}
   .foot-grid{gap:12px 24px}
   .foot-brand p.mute{display:none}
 }
@@ -315,7 +315,7 @@ html.drawer-lock{overflow:hidden}
 .mi.home .mt{gap:8px}
 .mi.home .hm{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;opacity:.9}
 .mi-art{display:none}
-.foot-place{color:var(--mute);font-size:14px}
+.foot-place{color:var(--mute);font-size:16px}
 @media(min-width:1180.02px) and (max-width:1300px){.mi.home .hm{display:none}}
 @media(max-width:1180px){
   .mi.home .hm{display:none}
@@ -371,16 +371,16 @@ a.inline:hover{color:var(--gold)}
 blockquote.quote{margin:0;max-width:30ch;font-size:clamp(24px,2.7vw,38px)}
 .sig{display:flex;align-items:baseline;gap:16px;margin-top:30px;flex-wrap:wrap}
 .sig b{font:italic 400 26px 'Bodoni Moda',serif;color:var(--gold)}
-.sig span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.list li span.d a.inline{margin-left:4px;font-size:13px}
+.sig span{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.list li span.d a.inline{margin-left:4px;font-size:15px}
 .road-sec{border-top:1px solid var(--line)}
 .road{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:56px;position:relative;border-top:1px solid var(--line)}
 .road::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:calc(var(--p,0) * 100%);background:var(--gold);transition:width 2.2s var(--ease)}
 .road li{position:relative;padding:30px 18px 0 0;display:grid;gap:8px;align-content:start}
 .road li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;background:var(--obsidian);border:1px solid rgba(244,241,236,.5)}
-.road li .q{font:600 11px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.road li .q{font:600 13px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .road li b{font:400 clamp(20px,1.8vw,26px)/1.2 'Bodoni Moda',serif;font-weight:400}
-.road li .d{font-size:14px;color:var(--mute);line-height:1.55}
+.road li .d{font-size:16px;color:var(--mute);line-height:1.55}
 .road li.done::before{background:var(--gold);border-color:var(--gold)}
 .road li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px rgba(197,179,88,.18)}
 .road li.now .q{color:var(--gold)}
@@ -389,7 +389,7 @@ blockquote.quote{margin:0;max-width:30ch;font-size:clamp(24px,2.7vw,38px)}
 .company{border-top:1px solid var(--line)}
 .co-dl{border-top:1px solid var(--line)}
 .co-dl>div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.co-dl dt{font:600 11px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+.co-dl dt{font:600 13px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding-top:4px}
 .co-dl dd{margin:0;font-size:17px}
 /* ---------- Privacy and Terms ---------- */
 .prose-sec{padding-top:40px}
@@ -414,10 +414,10 @@ blockquote.quote{margin:0;max-width:30ch;font-size:clamp(24px,2.7vw,38px)}
 .g3-ov{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .g3-lbl{position:absolute;left:0;top:0;display:grid;gap:2px;padding-left:16px;margin-top:-14px;opacity:0;transition:opacity .5s var(--ease);white-space:nowrap}
 .g3-lbl::before{content:"";position:absolute;left:0;top:12px;width:10px;height:1px;background:var(--g4,#e8d78a)}
-.g3-lbl b{font:600 11px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--g4,#e8d78a)}
-.g3-lbl i{font-style:normal;font-size:12px;color:rgba(246,239,220,.72)}
+.g3-lbl b{font:600 13px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--g4,#e8d78a)}
+.g3-lbl i{font-style:normal;font-size:14px;color:rgba(246,239,220,.72)}
 .g3-ov.apart .g3-lbl{opacity:1}
-.g3-dim{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;transition:opacity .5s;font:600 11px 'Hanken Grotesk',sans-serif;letter-spacing:.14em;color:var(--g4,#e8d78a);white-space:nowrap}
+.g3-dim{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;transition:opacity .5s;font:600 13px 'Hanken Grotesk',sans-serif;letter-spacing:.14em;color:var(--g4,#e8d78a);white-space:nowrap}
 .g3-dim.h{margin-left:-34px;margin-top:-6px}
 .g3-dim.v{margin-top:-7px}
 .g3-ov.dims .g3-dim{opacity:1}
@@ -426,3 +426,5 @@ blockquote.quote{margin:0;max-width:30ch;font-size:clamp(24px,2.7vw,38px)}
 .foot-founder a{color:inherit;border-bottom:1px solid rgba(197,179,88,.5)}
 .foot-founder a:hover{color:var(--gold)}
 .founder-links{display:flex;flex-wrap:wrap;gap:0 30px}
+/* phones: a live blur behind the fixed header repaints on every scroll frame; a near-solid fill reads the same and scrolls smoothly */
+@media (max-width:760px){.nav.solid::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,7,7,.9)}}

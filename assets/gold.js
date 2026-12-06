@@ -264,6 +264,15 @@
       cName.textContent = nm || 'Your name'; cName.classList.toggle('ph', !nm);
     };
     nameIn.addEventListener('input', upd); noIn.addEventListener('input', upd); upd();
+    /* the seal is pressed when the certificate comes into view, and again once a name has been written */
+    var stamp = $('[data-stamp]', cs), pressT = 0;
+    var press = function () { if (!stamp) return; stamp.classList.remove('wait', 'press'); void stamp.offsetWidth; stamp.classList.add('press'); };
+    if (stamp && !reduce) {
+      stamp.classList.add('wait');
+      onceVisible(cs, press, .45);
+      var again = function () { clearTimeout(pressT); pressT = setTimeout(press, 900); };
+      nameIn.addEventListener('input', again); noIn.addEventListener('input', again);
+    }
     if (fine && !reduce) {
       cs.addEventListener('pointermove', function (e) {
         var r = cert.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
