@@ -1,0 +1,33 @@
+/* ONYXAURA home · the hero slider (markup from scripts/build-shop.js, behaviour in assets/front.js).
+   Slides share one grid cell, so the stage is always as tall as its tallest slide: nothing moves when a slide changes. */
+.hs{position:relative;background:radial-gradient(ellipse 60% 70% at 75% 45%,rgba(197,179,88,.07),transparent 70%),var(--obsidian);border-bottom:1px solid var(--line)}
+.hs-stage{display:grid;touch-action:pan-y}
+.hs-slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(24px,4vw,64px);width:100%;max-width:var(--container);margin:0 auto;padding:clamp(32px,5vw,72px) var(--edge) clamp(92px,9vw,112px);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+.hs-slide.on{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}
+.hs-copy{max-width:36rem}
+.hs-title{margin-top:16px;font:500 clamp(38px,1.8rem + 4vw,72px)/1.05 var(--serif);color:var(--ivory);letter-spacing:-.01em}
+.hs-line{margin:20px 0 32px;max-width:36ch;font-size:clamp(17px,1rem + .3vw,20px);line-height:1.6;color:var(--ivory-muted)}
+.hs-pic{position:relative;margin:0;justify-self:center;height:min(calc(100svh - var(--header-h) - 200px),620px);min-height:280px;aspect-ratio:4/5;max-width:100%;background:#0b0b0b;border:1px solid var(--line)}
+.hs-pic::after{content:"";position:absolute;inset:clamp(10px,2vw,16px);border:1px solid rgba(138,122,53,.55);pointer-events:none}
+.hs-pic img{display:block;width:100%;height:100%;object-fit:contain;padding:7%}
+
+/* controls: previous, the slides, next, pause; every target is at least 44px */
+.hs-ctl{position:absolute;left:0;right:0;bottom:clamp(20px,3vw,32px);display:flex;justify-content:center;align-items:center;gap:4px;padding:0 var(--edge)}
+.hs-ctl button{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0;background:none;border:0;color:var(--ivory);cursor:pointer}
+.hs-ctl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hs-arrow,.hs-play{border:1px solid var(--line)!important}
+.hs-arrow:hover,.hs-play:hover{border-color:var(--gold)!important;color:var(--gold)}
+.hs-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
+.hs-dots{display:flex}
+.hs-dots button i{display:block;width:24px;height:2px;background:rgba(244,241,236,.3);transition:background .3s,width .3s}
+.hs-dots button[aria-current="true"] i{width:36px;background:var(--gold)}
+.hs-play{margin-left:8px}
+.hs-play svg{width:14px;height:14px;fill:currentColor}
+
+@media(max-width:899px){
+  .hs-slide{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:20px;padding-bottom:84px}
+  .hs-pic{order:-1;height:min(36svh,320px);min-height:200px}
+  .hs-line{margin:14px 0 22px}
+}
+@media(max-width:359px){.hs-title{font-size:34px}.hs .btnrow .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.hs-slide,.hs-slide.on{transition:none}}

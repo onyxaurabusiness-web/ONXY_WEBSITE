@@ -34,7 +34,8 @@
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="stylesheet" href="/assets/home-story.css">
 <link rel="stylesheet" href="/assets/shop.css">
-<link rel="preload" as="image" href="/assets/video/hero-1280.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/assets/front.css">
+<link rel="preload" as="image" href="/assets/products/himalayan-spring-water-can.jpg" fetchpriority="high">
 <!--SITE-LD--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.onyxaura.in/#website","name":"OnyxAura","url":"https://www.onyxaura.in/","inLanguage":"en-IN","publisher":{"@id":"https://www.onyxaura.in/#organization"}}]}</script><!--/SITE-LD-->
 </head>
 <body data-page="home">
@@ -113,23 +114,45 @@
 <!--/HEADER-->
 <main id="main">
 
-<!-- 1. Hero -->
-<section class="hero hero-video">
-  <video class="hero-bg" autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-1280.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="/assets/video/hero-1280.mp4" type="video/mp4" media="(min-width: 761px)"><source src="/assets/video/hero-540.mp4" type="video/mp4"></video>
-  <div class="hero-shade" aria-hidden="true"></div>
-  <div class="wrap">
-    <div>
-      <p class="caps gold eyebrow">ONYXAURA</p>
-      <h1 class="rv">Water,<br>Elevated.</h1>
-      <p class="lead sub rv">Himalayan water, filtered and sealed with care. For those who notice the details.</p>
-      <div class="btnrow">
-        <a class="btn primary" href="/collection">Shop the collection</a>
-        <a class="btn ghost" href="/gold">Discover Gold</a>
+<!-- 1. Hero: one slide per collection, then Gold Water (built from data/products.json; assets/front.js) -->
+<!--SLIDES-->
+<div class="hs" data-hs aria-roledescription="carousel" aria-label="The collections">
+    <div class="hs-stage">
+      <div class="hs-slide on" role="group" aria-roledescription="slide" aria-label="1 of 3: Can Collection">
+        <div class="hs-copy">
+          <p class="caps gold">Can Collection</p>
+          <h1 class="hs-title">Water, Elevated.</h1>
+          <p class="hs-line">Himalayan spring water, Black Water and Gold Water, in cans and in glass. For those who notice the details.</p>
+          <div class="btnrow"><a class="btn primary" href="/collection#can">Explore the collection</a><a class="btn ghost" href="/contact">Enquire</a></div>
+        </div>
+        <figure class="hs-pic"><img src="/assets/products/himalayan-spring-water-can.jpg" alt="OnyxAura Himalayan Spring Water in a clear 500 ml can" width="1000" height="1250" fetchpriority="high" decoding="async"></figure>
+      </div>
+      <div class="hs-slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Premium Glass Bottle Collection" aria-hidden="true" inert>
+        <div class="hs-copy">
+          <p class="caps gold">Premium Glass Bottle Collection</p>
+          <p class="hs-title">Set on the table.</p>
+          <p class="hs-line">Himalayan Spring Water and Black Water in glass bottles, for the table and the cabin.</p>
+          <div class="btnrow"><a class="btn primary" href="/collection#glass">Explore the collection</a><a class="btn ghost" href="/contact">Enquire</a></div>
+        </div>
+        <figure class="hs-pic"><img src="/assets/products/himalayan-spring-water-glass-bottle.jpg" alt="OnyxAura Himalayan Spring Water in a 700 ml clear glass bottle with a matte black cap" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="hs-slide" role="group" aria-roledescription="slide" aria-label="3 of 3: Gold Water" aria-hidden="true" inert>
+        <div class="hs-copy">
+          <p class="caps gold">Gold Water</p>
+          <p class="hs-title">Allocated, not sold.</p>
+          <p class="hs-line">Fluted glass in a frame plated in 22-carat gold. Made to order, numbered and delivered by hand.</p>
+          <div class="btnrow"><a class="btn primary" href="/gold">Discover Gold Water</a><a class="btn ghost" href="/contact?seg=gold">Private enquiry</a></div>
+        </div>
+        <figure class="hs-pic"><img src="/assets/gold/gold-shoot-dark-sm.jpg" alt="The OnyxAura Gold Water bottle on dark stone: fluted glass in a frame plated in 22-carat gold" width="540" height="723" loading="lazy" decoding="async"></figure>
       </div>
     </div>
+    <div class="hs-ctl">
+      <button type="button" class="hs-arrow" data-hs-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+      <div class="hs-dots"><button type="button" data-hs-dot="0" aria-label="Show slide 1: Can Collection" aria-current="true"><i></i></button><button type="button" data-hs-dot="1" aria-label="Show slide 2: Premium Glass Bottle Collection"><i></i></button><button type="button" data-hs-dot="2" aria-label="Show slide 3: Gold Water"><i></i></button></div>
+      <button type="button" class="hs-arrow" data-hs-next aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </div>
-  <div class="scroll caps small">Scroll</div>
-</section>
+<!--/SLIDES-->
 
 <!-- 2. The Collection: two collections, six products (built from data/products.json) -->
 <section class="hm-sec" id="collection" aria-labelledby="col-h">
@@ -342,6 +365,7 @@
 <script src="/assets/cart.js" defer></script>
 <!--/FOOTER-->
 <script src="/assets/site.js"></script>
+<script src="/assets/front.js" defer></script>
 <script src="/assets/shop.js" defer></script>
 <script src="/assets/home-duo.js" defer></script>
 </body>
