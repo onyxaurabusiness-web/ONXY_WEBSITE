@@ -55,8 +55,8 @@
       $('[data-lines]').innerHTML = t2.lines.map(function (l) {
         var it = cart.item(l.id);
         var pic = it && it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy">' : '';
-        return '<div class="line"><a class="line-img" href="' + (it ? '/collection/' + esc(it.productId) : '/collection') + '">' + pic + '</a>' +
-          '<div class="line-main"><span class="line-name serif">' + esc(it ? it.product : l.name) + '</span><span class="line-var">' + esc(it ? it.variant.label + ' ' + it.variant.volume + ' · ' + it.packLabel : '') + ' × ' + l.qty + '</span></div>' +
+        return '<div class="line"><a class="line-img" href="' + (it ? esc(it.href) : '/collection') + '">' + pic + '</a>' +
+          '<div class="line-main"><span class="line-name serif">' + esc(it ? it.product : l.name) + '</span><span class="line-var">' + esc(it ? it.variant.label + (it.variant.volume ? ' ' + it.variant.volume : '') + ' · ' + it.packLabel : '') + ' × ' + l.qty + '</span></div>' +
           '<div class="line-end"><span class="line-amt">' + cart.fmt(l.amount) + '</span></div></div>';
       }).join('');
       $('[data-sum]').innerHTML = '<div><span>Subtotal (MRP)</span><span>' + cart.fmt(t2.subtotal) + '</span></div><div><span>Delivery</span><span>' + (t2.shipping ? cart.fmt(t2.shipping) : 'Confirmed on call') + '</span></div>';

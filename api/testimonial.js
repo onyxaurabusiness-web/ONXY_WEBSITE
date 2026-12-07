@@ -5,7 +5,7 @@
 // Env: RESEND_API_KEY (required), TO_EMAIL (default hello@onyxaura.in), FROM_EMAIL (default onboarding@resend.dev)
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
-const PRODUCTS = ['Incline', 'Black Water (glass)', 'Black Water (can)', 'Himalayan', 'Gold', 'At a hotel, flight or event', 'Other'];
+const PRODUCTS = ['Himalayan Spring Water (can)', 'Himalayan Spring Water (glass)', 'Black Water (glass)', 'Black Water (can)', 'Gold Water', 'At a hotel, flight or event', 'Other'];
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ ok: false }); }

@@ -24,7 +24,7 @@
       ]
     },
     {
-      "source": "/assets/(.*).(jpg|png|webp|svg|mp4|glb)",
+      "source": "/assets/(.*).(jpg|png|webp|svg|mp4|glb|woff2)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "source": "/assets/catalogue.json",
+      "source": "/data/products.json",
       "headers": [
         {
           "key": "Cache-Control",
@@ -55,27 +55,79 @@
     {
       "source": "/aviation",
       "destination": "/partnerships#aviation",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/hospitality",
       "destination": "/partnerships#hospitality",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/corporate",
       "destination": "/partnerships#corporate",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/private-label",
       "destination": "/partnerships#private-label",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/products",
       "destination": "/collection",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/collection/black",
+      "destination": "/collection/can/black-water",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "query",
+          "key": "format",
+          "value": "can"
+        }
+      ]
+    },
+    {
+      "source": "/collection/black",
+      "destination": "/collection/glass/black-water",
+      "statusCode": 301
+    },
+    {
+      "source": "/collection/incline",
+      "destination": "/collection/glass/himalayan-spring-water",
+      "statusCode": 301
+    },
+    {
+      "source": "/collection/himalayan",
+      "destination": "/collection/can/himalayan-spring-water",
+      "statusCode": 301
+    },
+    {
+      "source": "/collection/coconut",
+      "destination": "/collection/can/coconut-water",
+      "statusCode": 301
+    },
+    {
+      "source": "/collection/glass/gold-water",
+      "destination": "/gold",
+      "statusCode": 301
+    },
+    {
+      "source": "/collection/gold",
+      "destination": "/gold",
+      "statusCode": 301
+    },
+    {
+      "source": "/collection/can",
+      "destination": "/collection#can",
+      "statusCode": 301
+    },
+    {
+      "source": "/collection/glass",
+      "destination": "/collection#glass",
+      "statusCode": 301
     }
   ]
 }

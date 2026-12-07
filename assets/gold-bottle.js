@@ -246,7 +246,7 @@ function etchArt(renderer, num) { // the number, laser-etched on the underside o
       g.save(); g.translate(256 + Math.sin(a) * R, 256 - Math.cos(a) * R); g.rotate(a); g.fillText(ch, 0, 0); g.restore();
     });
   }
-  g.font = '400 92px "Bodoni Moda", Georgia, serif'; spaced(g, 4);
+  g.font = '500 92px "Playfair Display", Georgia, serif'; spaced(g, 4);
   g.fillText('No. ' + String(num).padStart(3, '0'), 256, 262);
   g.lineWidth = 2; g.beginPath(); g.arc(256, 256, 160, 0, Math.PI * 2); g.stroke();
   return tex(c, renderer, false);
@@ -496,7 +496,7 @@ export function mount(el, opts = {}) {
   const D = dims(); scene.add(D.group);
   model.setNumber(opts.number || 14);
   // the engraving is lettered in the site's own typeface: if it was still on its way, paint the lettering again once it lands
-  if (!fontsIn && document.fonts.load) Promise.all([document.fonts.load(`500 20px ${SANS}`), document.fonts.load('400 20px "Bodoni Moda"')]).then(() => model.repaint(), () => {});
+  if (!fontsIn && document.fonts.load) Promise.all([document.fonts.load(`500 20px ${SANS}`), document.fonts.load('500 20px "Playfair Display"')]).then(() => model.repaint(), () => {});
 
   // the overlay: part labels and dimensions, placed over the canvas
   const ov = document.createElement('div'); ov.className = 'g3-ov'; ov.setAttribute('aria-hidden', 'true'); el.appendChild(ov);

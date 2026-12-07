@@ -1,0 +1,378 @@
+{
+  "_note": "The single source of truth for the products. Read by the build (collection and product pages, the home page collection and slider, the header menu, the sitemap and the structured data: scripts/build-shop.js), by the browser (cart and checkout: assets/cart.js) and by the server (api/_pricing.js prices every order from this file, never from the browser). Six products in two collections. Incline is the old name of Himalayan Spring Water: one water, in a can and in a glass bottle, never two products. Prices are the printed MRPs from the OnyxAura Product Master Dossier (3 November 2026). Leave out any value that is not confirmed: the page shows only what is here. Open questions for the client are listed under todo.",
+  "todo": [
+    "TODO(client): Coconut Water product render (the card and page show a typographic placeholder until then)",
+    "TODO(client): Coconut Water volume, price, coconut source and composition",
+    "TODO(client): Black Water glass bottle volume (the Product Master Dossier says capacity to be confirmed)",
+    "TODO(client): confirm that Himalayan Spring Water carries the specification published for Incline (pH 7.5 to 7.9, TDS 80 to 120 ppm, above the Kullu Valley); the separate figures once shown for the Himalayan can (Garhwal, pH 7.0 to 7.5, TDS 150 to 250 ppm) were dropped when the two became one water",
+    "TODO(client): proof for 'filled in a classified clean room' (Craft page)"
+  ],
+  "pricesConfirmed": true,
+  "paymentsConnected": false,
+  "currency": "INR",
+  "maxPerLine": 12,
+  "shipping": {
+    "flat": 0,
+    "freeAbove": 0,
+    "label": "Confirmed on call",
+    "note": "Delivered across India, usually within one to two weeks. We call to confirm every order, and any delivery charge, before it is dispatched."
+  },
+  "collections": [
+    {
+      "id": "can",
+      "name": "Can Collection",
+      "short": "Can",
+      "eyebrow": "The Can Collection",
+      "line": "Clear cans for the gym, the road and the office: the same standard of water, made to travel with you.",
+      "slide": { "title": "Made to travel.", "line": "Himalayan Spring Water and Black Water in clear cans, with Coconut Water on its way.", "image": "/assets/products/himalayan-spring-water-can.jpg", "alt": "OnyxAura Himalayan Spring Water in a clear 500 ml can" }
+    },
+    {
+      "id": "glass",
+      "name": "Premium Glass Bottle Collection",
+      "short": "Glass",
+      "eyebrow": "The Premium Glass Bottle Collection",
+      "line": "Glass for the finest tables, cabins and private homes, and Gold Water, made to order and numbered.",
+      "slide": { "title": "Set on the table.", "line": "Himalayan Spring Water and Black Water in glass bottles, for the table and the cabin.", "image": "/assets/products/himalayan-spring-water-glass-bottle.jpg", "alt": "OnyxAura Himalayan Spring Water in a 700 ml clear glass bottle with a matte black cap" }
+    }
+  ],
+  "products": [
+    {
+      "id": "himalayan-spring-water-can",
+      "slug": "himalayan-spring-water",
+      "collection": "can",
+      "water": "himalayan",
+      "name": "Himalayan Spring Water",
+      "eyebrow": "Incline",
+      "kind": "Spring water",
+      "category": "Packaged water",
+      "format": "Clear can",
+      "volume": "500 ml",
+      "status": "enquire",
+      "shortDescription": "Himalayan spring water in a clear can, made to carry.",
+      "image": "/assets/products/himalayan-spring-water-can.jpg",
+      "imageAlt": "OnyxAura Himalayan Spring Water in a clear 500 ml can",
+      "title": "Himalayan Spring Water, 500 ml Can | OnyxAura",
+      "metaDescription": "Himalayan spring water in a clear 500 ml can, filtered and sealed near Bengaluru. Formerly Incline. Single cans or a pack of six, MRP ₹125. Order online.",
+      "tagline": "Himalayan spring water, in a clear can.",
+      "lead": "Spring water from the Himalaya, filtered, balanced and sealed in our own plant near Bengaluru, in a clear 500 ml can you can see straight through.",
+      "copy": [
+        "Himalayan Spring Water is the house water of OnyxAura. It used to be called Incline: the name on the label is new, and the water is the same. It begins as snowmelt above the Kullu Valley in Himachal Pradesh, seeps through granite and alpine meadow, and surfaces as a spring at about 2,500 metres.",
+        "In the Can Collection it comes in a clear 500 ml can with an aluminium lid and a pull tab, so you can see exactly what you are drinking. A batch and lot code is marked on every can. Buy it as a single can or as a pack of six.",
+        "Serve it chilled, straight from the can or poured over ice, and keep it cool and out of direct sun.",
+        "The can is made for days on the move: the gym bag, the car, the office desk and the flight bag. For the table, the same water comes in a 700 ml glass bottle in the Premium Glass Bottle Collection."
+      ],
+      "ph": [7.5, 7.9],
+      "tds": [80, 120],
+      "source": {
+        "region": "Himachal Pradesh",
+        "place": "Above the Kullu Valley",
+        "altitude": "About 2,500 m",
+        "terrain": "Alpine meadow, pine forest and granite",
+        "climate": "Around 4 °C through the year, with heavy winter snow",
+        "day": "The spring is checked at first light every morning, before anything is drawn."
+      },
+      "points": [
+        "One water, formerly Incline: in a can for the road, in glass for the table.",
+        "Filtered in stages, balanced, then disinfected with ozone and UV light.",
+        "A clear 500 ml can, single or in a pack of six."
+      ],
+      "specs": [
+        ["Can", "Clear body with an aluminium lid and pull tab, 500 ml"],
+        ["Label", "Mountain line drawing, printed direct"],
+        ["Packs", "Single, or a pack of six"],
+        ["Shelf life", "18 to 24 months, stored cool and out of the sun"]
+      ],
+      "serve": "Serve chilled, straight from the can or poured over ice.",
+      "variants": [
+        {
+          "sku": "HIM-CAN-500",
+          "format": "can",
+          "label": "Clear can",
+          "volume": "500 ml",
+          "price": 125,
+          "thumb": "/assets/products/himalayan-spring-water-can-thumb.jpg",
+          "images": [
+            { "src": "/assets/products/himalayan-spring-water-can.jpg", "label": "The can" },
+            { "src": "/assets/products/himalayan-spring-water-can-rim.jpg", "label": "Rim and mark" },
+            { "src": "/assets/products/himalayan-spring-water-can-label.jpg", "label": "The label" },
+            { "src": "/assets/products/himalayan-spring-water-can-base.jpg", "label": "Lower body" }
+          ],
+          "packs": [
+            { "units": 1, "label": "Single" },
+            { "units": 6, "label": "Pack of 6" }
+          ]
+        }
+      ],
+      "og": "/assets/products/himalayan-spring-water-can-og.jpg"
+    },
+    {
+      "id": "black-water-can",
+      "slug": "black-water",
+      "collection": "can",
+      "water": "black",
+      "name": "Black Water",
+      "kind": "Mountain water",
+      "category": "Packaged water",
+      "format": "Clear can",
+      "volume": "500 ml",
+      "status": "enquire",
+      "shortDescription": "The signature Black Water, made portable in a clear can.",
+      "image": "/assets/products/black-water-can.jpg",
+      "imageAlt": "OnyxAura Black Water in a clear 500 ml can",
+      "title": "Black Water, 500 ml Can | OnyxAura",
+      "metaDescription": "OnyxAura Black Water in a clear 500 ml can: deep-mineral Himalayan mountain water. Single cans at MRP ₹299 or a gift box of six at ₹1,499. Order online today.",
+      "tagline": "Deep-mineral and crisp, in a clear can.",
+      "lead": "From a high mountain spring in the north-western Himalaya, where the water runs through gneiss and ancient basalt. In a clear 500 ml can that shows its colour.",
+      "copy": [
+        "Black Water is the signature of the house: a dark, deep-mineral water from a high mountain spring in the north-western Himalaya, where it runs through gneiss and ancient basalt before it is drawn. It has a clean, crisp finish.",
+        "In the Can Collection it comes in a clear 500 ml can with an aluminium lid and a pull tab, so the water is on show from the first look. Buy it as a single can, or in a matte black box of six with a carry handle and a window.",
+        "Serve it cold, at 6 to 8 °C, in a tall glass or straight from the can.",
+        "The can is for the gym, the road and the office, and the box of six makes a considered gift for a team or a host. For the table, Black Water also comes in a swing-top glass bottle in the Premium Glass Bottle Collection."
+      ],
+      "ph": [8, 9.5],
+      "tds": [200, 300],
+      "source": {
+        "region": "North-western Himalaya",
+        "place": "A high mountain valley",
+        "altitude": "2,000 to 2,500 m",
+        "terrain": "Gneiss and basalt bedrock, mixed rocky forest",
+        "climate": "Around 8 °C on average, with summer monsoon and winter snow",
+        "day": "The flow is checked at dawn, while the mist still sits in the valley."
+      },
+      "points": [
+        "Deep-mineral, from gneiss and ancient basalt.",
+        "A clear 500 ml can that shows the water's colour.",
+        "Single cans, or a box of six with a carry handle."
+      ],
+      "specs": [
+        ["Can", "Clear body with an aluminium lid and pull tab, 500 ml"],
+        ["Box of six", "Matte black carton with a carry handle and a window"],
+        ["Shelf life", "18 to 24 months, stored cool and out of the sun"]
+      ],
+      "serve": "Serve cold, at 6 to 8 °C, in a tall glass or straight from the can.",
+      "variants": [
+        {
+          "sku": "BLK-CAN-500",
+          "format": "can",
+          "label": "Clear can",
+          "volume": "500 ml",
+          "price": 299,
+          "thumb": "/assets/products/black-water-can-thumb.jpg",
+          "images": [
+            { "src": "/assets/products/black-water-can.jpg", "label": "The can" },
+            { "src": "/assets/products/black-water-can-rim.jpg", "label": "Rim and mark" },
+            { "src": "/assets/products/black-water-can-wordmark.jpg", "label": "The wordmark" },
+            { "src": "/assets/products/black-water-can-base.jpg", "label": "Lower body" }
+          ],
+          "packs": [
+            { "units": 1, "label": "Single" },
+            {
+              "units": 6, "label": "Box of 6", "price": 1499,
+              "thumb": "/assets/products/black-water-can-box-thumb.jpg",
+              "images": [
+                { "src": "/assets/products/black-water-can-box-of-six.jpg", "label": "The box of six" },
+                { "src": "/assets/products/black-water-can-box-front.jpg", "label": "The front" },
+                { "src": "/assets/products/black-water-can-box-window.jpg", "label": "Through the window" },
+                { "src": "/assets/products/black-water-can-box-can.jpg", "label": "One of six" }
+              ]
+            }
+          ]
+        }
+      ],
+      "og": "/assets/products/black-water-can-box-og.jpg"
+    },
+    {
+      "id": "coconut-water-can",
+      "slug": "coconut-water",
+      "collection": "can",
+      "water": "coconut",
+      "name": "Coconut Water",
+      "kind": "Coconut water",
+      "category": "Coconut water",
+      "format": "Can",
+      "status": "coming-soon",
+      "shortDescription": "The water of young coconuts, in a can. Coming soon.",
+      "image": null,
+      "imageAlt": "",
+      "title": "Coconut Water in a Can, Coming Soon | OnyxAura",
+      "metaDescription": "OnyxAura Coconut Water: the water of young green coconuts, in a can. Coming soon to the Can Collection. Register your interest and we will write when it is ready.",
+      "tagline": "Young coconut water, in a can. Coming soon.",
+      "lead": "The water of young green coconuts, in a can. Coconut Water is the newest piece in the house, and it is in preparation now.",
+      "copy": [
+        "Coconut Water is the clear water inside a young green coconut. It is not coconut milk, which is pressed from the flesh. Its taste is light and a little sweet, and it changes slightly with the season and the variety of palm.",
+        "It will join the Can Collection beside Himalayan Spring Water and Black Water. Its final volume, the source of the coconuts and its price are still being confirmed, and we will publish each of them here once they are.",
+        "Serve it chilled, straight from the can or over ice.",
+        "It is made for warm days, the gym and the road. Register your interest and we will write to you the day it is ready. Nothing is charged until then."
+      ],
+      "points": [
+        "The water of young green coconuts.",
+        "In a can, in the Can Collection.",
+        "In preparation: register your interest."
+      ],
+      "specs": [
+        ["Format", "Can"],
+        ["Status", "In preparation"]
+      ],
+      "serve": "Serve chilled, straight from the can or over ice.",
+      "variants": [
+        {
+          "sku": "COC-CAN-330",
+          "format": "can",
+          "label": "Can",
+          "price": null,
+          "packs": [{ "units": 1, "label": "Single" }]
+        }
+      ]
+    },
+    {
+      "id": "himalayan-spring-water-glass",
+      "slug": "himalayan-spring-water",
+      "collection": "glass",
+      "water": "himalayan",
+      "name": "Himalayan Spring Water",
+      "eyebrow": "Incline",
+      "kind": "Spring water",
+      "category": "Packaged water",
+      "format": "Glass bottle",
+      "volume": "700 ml",
+      "status": "enquire",
+      "shortDescription": "Himalayan spring water in a tall clear glass bottle, for the table.",
+      "image": "/assets/products/himalayan-spring-water-glass-bottle.jpg",
+      "imageAlt": "OnyxAura Himalayan Spring Water in a 700 ml clear glass bottle with a matte black cap",
+      "title": "Himalayan Spring Water, Glass Bottle | OnyxAura",
+      "metaDescription": "Himalayan spring water in a 700 ml clear glass bottle, for the table. Formerly Incline. Filtered and sealed in our plant near Bengaluru. MRP ₹399. Order online.",
+      "tagline": "Himalayan spring water, in glass, for the table.",
+      "lead": "Spring water from the Himalaya, filtered, balanced and sealed in our own plant near Bengaluru, in a tall 700 ml bottle of clear glass.",
+      "copy": [
+        "Himalayan Spring Water is the house water of OnyxAura. It used to be called Incline, and you will still find that word on the bottle: the name on the label is new, and the water is the same. It begins as snowmelt above the Kullu Valley in Himachal Pradesh, seeps through granite and alpine meadow, and surfaces as a spring at about 2,500 metres.",
+        "In the Premium Glass Bottle Collection it comes in a tall, straight-sided 700 ml bottle of clear glass under a matte black screw cap with a tamper band. The gold mark and contour lines are printed straight onto the glass, and every bottle carries a batch and lot code.",
+        "Serve it cool, at 8 to 12 °C, straight from the bottle at the table, and keep it out of direct sunlight.",
+        "It is made for the table: restaurants and hotel rooms, boardrooms and dinner at home, where the bottle stays in view. For the road, the same water comes in a clear 500 ml can in the Can Collection."
+      ],
+      "ph": [7.5, 7.9],
+      "tds": [80, 120],
+      "source": {
+        "region": "Himachal Pradesh",
+        "place": "Above the Kullu Valley",
+        "altitude": "About 2,500 m",
+        "terrain": "Alpine meadow, pine forest and granite",
+        "climate": "Around 4 °C through the year, with heavy winter snow",
+        "day": "The spring is checked at first light every morning, before anything is drawn."
+      },
+      "points": [
+        "One water, formerly Incline: in glass for the table, in a can for the road.",
+        "Filtered in stages, balanced, then disinfected with ozone and UV light.",
+        "A clear 700 ml glass bottle with a batch and lot code."
+      ],
+      "specs": [
+        ["Bottle", "Clear glass, tall and straight-sided, 700 ml"],
+        ["Closure", "Matte black screw cap with tamper band"],
+        ["Label", "Gold mark and contour lines, printed direct"],
+        ["Shelf life", "18 to 24 months, stored cool and out of the sun"]
+      ],
+      "serve": "Serve cool, at 8 to 12 °C, straight from the bottle at the table.",
+      "variants": [
+        {
+          "sku": "INC-GLS-700",
+          "format": "glass",
+          "label": "Glass bottle",
+          "volume": "700 ml",
+          "price": 399,
+          "thumb": "/assets/products/himalayan-spring-water-glass-thumb.jpg",
+          "images": [
+            { "src": "/assets/products/himalayan-spring-water-glass-bottle.jpg", "label": "The bottle" },
+            { "src": "/assets/products/himalayan-spring-water-glass-cap.jpg", "label": "Cap and mark" },
+            { "src": "/assets/products/himalayan-spring-water-glass-label.jpg", "label": "The label" },
+            { "src": "/assets/products/himalayan-spring-water-glass-base.jpg", "label": "The base" }
+          ],
+          "packs": [
+            { "units": 1, "label": "Single" },
+            { "units": 6, "label": "Case of 6" }
+          ]
+        }
+      ],
+      "og": "/assets/products/himalayan-spring-water-glass-og.jpg"
+    },
+    {
+      "id": "black-water-glass",
+      "slug": "black-water",
+      "collection": "glass",
+      "water": "black",
+      "name": "Black Water",
+      "kind": "Mountain water",
+      "category": "Packaged water",
+      "format": "Swing-top glass bottle",
+      "status": "enquire",
+      "shortDescription": "The signature Black Water in a swing-top glass bottle.",
+      "image": "/assets/products/black-water-glass-bottle.jpg",
+      "imageAlt": "OnyxAura Black Water in a clear swing-top glass bottle",
+      "title": "Black Water, Swing-top Glass Bottle | OnyxAura",
+      "metaDescription": "OnyxAura Black Water in a clear swing-top glass bottle: deep-mineral Himalayan mountain water for the table, hotels and gifting. MRP ₹999. Order online today.",
+      "tagline": "Deep-mineral and crisp, in a swing-top bottle.",
+      "lead": "From a high mountain spring in the north-western Himalaya, where the water runs through gneiss and ancient basalt. In clear glass with a swing-top stopper.",
+      "copy": [
+        "Black Water is the signature of the house: a dark, deep-mineral water from a high mountain spring in the north-western Himalaya, where it runs through gneiss and ancient basalt before it is drawn. It has a clean, crisp finish, and clear glass shows its colour at the table.",
+        "In the Premium Glass Bottle Collection it comes in a clear glass bottle with a swing-top stopper, a wire bail and a seal. The stopper closes again between pours, so the bottle can stay on the table through a meal. Every bottle carries a batch and lot code.",
+        "Serve it cold, at 6 to 8 °C, in a tall glass.",
+        "It is made for the table and for hospitality: hotel rooms and restaurants, private dinners and the cabin, and as a gift that is kept on the shelf after it is finished. For the road, Black Water also comes in a clear 500 ml can in the Can Collection."
+      ],
+      "ph": [8, 9.5],
+      "tds": [200, 300],
+      "source": {
+        "region": "North-western Himalaya",
+        "place": "A high mountain valley",
+        "altitude": "2,000 to 2,500 m",
+        "terrain": "Gneiss and basalt bedrock, mixed rocky forest",
+        "climate": "Around 8 °C on average, with summer monsoon and winter snow",
+        "day": "The flow is checked at dawn, while the mist still sits in the valley."
+      },
+      "points": [
+        "Deep-mineral, from gneiss and ancient basalt.",
+        "Clear glass with a swing-top that reseals between pours.",
+        "Single bottles or a case of six."
+      ],
+      "specs": [
+        ["Bottle", "Clear glass with a swing-top stopper, wire bail and seal"],
+        ["Shelf life", "18 to 24 months, stored cool and out of the sun"]
+      ],
+      "serve": "Serve cold, at 6 to 8 °C, in a tall glass. The swing-top reseals between pours.",
+      "variants": [
+        {
+          "sku": "BLK-GLS-700",
+          "format": "glass",
+          "label": "Swing-top glass bottle",
+          "price": 999,
+          "thumb": "/assets/products/black-water-glass-thumb.jpg",
+          "images": [
+            { "src": "/assets/products/black-water-glass-bottle.jpg", "label": "The bottle" },
+            { "src": "/assets/products/black-water-glass-swing-top.jpg", "label": "The swing-top" },
+            { "src": "/assets/products/black-water-glass-label.jpg", "label": "The mark" },
+            { "src": "/assets/products/black-water-glass-base.jpg", "label": "The base" }
+          ],
+          "packs": [
+            { "units": 1, "label": "Single" },
+            { "units": 6, "label": "Case of 6" }
+          ]
+        }
+      ],
+      "og": "/assets/products/black-water-og.jpg"
+    },
+    {
+      "id": "gold-water",
+      "slug": "gold-water",
+      "collection": "glass",
+      "water": "gold",
+      "name": "Gold Water",
+      "kind": "Spring water",
+      "category": "Packaged water",
+      "format": "Fluted glass in a gold-plated frame",
+      "status": "private-enquiry",
+      "page": "/gold",
+      "shortDescription": "Made to order, numbered and delivered by hand. By private enquiry.",
+      "image": "/assets/gold/gold-shoot-dark-sm.jpg",
+      "imageAlt": "The OnyxAura Gold Water bottle on dark stone: fluted glass in a frame plated in 22-carat gold",
+      "tagline": "Allocated, not sold.",
+      "variants": []
+    }
+  ]
+}

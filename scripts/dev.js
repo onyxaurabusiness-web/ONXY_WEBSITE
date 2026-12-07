@@ -3,7 +3,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const port = +process.argv[2] || +process.env.PORT || 5175;
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.glb': 'model/gltf-binary', '.xml': 'application/xml', '.txt': 'text/plain' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.glb': 'model/gltf-binary', '.xml': 'application/xml', '.txt': 'text/plain', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 const redirects = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')).redirects || []; } catch (e) { return []; } })();
 
 const isFile = f => { try { return fs.statSync(f).isFile(); } catch (e) { return false; } };
@@ -33,7 +33,7 @@ function runApi(req, res, name) {
   let body = '';
   req.on('data', c => { body += c; if (body.length > 1e6) req.destroy(); });
   req.on('end', async () => {
-    Object.keys(require.cache).forEach(k => { if (k.startsWith(path.join(root, 'api')) || k.endsWith('catalogue.json')) delete require.cache[k]; });
+    Object.keys(require.cache).forEach(k => { if (k.startsWith(path.join(root, 'api')) || k.endsWith('products.json')) delete require.cache[k]; });
     req.body = body; // handlers parse JSON strings themselves
     res.status = n => { res.statusCode = n; return res; };
     res.json = o => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(o)); };
@@ -46,8 +46,10 @@ http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   let p = decodeURIComponent(u.pathname);
   if (p.startsWith('/api/')) return runApi(req, res, p.slice(5).replace(/\/$/, ''));
-  const r = redirects.find(x => x.source === p);
-  if (r) { res.writeHead(301, { Location: r.destination }); return res.end(); }
+  // first matching rule wins, as on Vercel; a rule with "has" also needs that query value
+  const bare = p.length > 1 ? p.replace(/\/$/, '') : p;
+  const r = redirects.find(x => x.source === bare && (x.has || []).every(h => h.type !== 'query' || (h.value === undefined ? u.searchParams.has(h.key) : u.searchParams.get(h.key) === h.value)));
+  if (r) { res.writeHead(r.statusCode || 308, { Location: r.destination }); return res.end(); }
   if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
   const f = resolve(p === '/' ? '/index' : p);
   if (f) return sendFile(req, res, f);

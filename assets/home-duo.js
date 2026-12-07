@@ -12,7 +12,7 @@
   var ZOOM = 2.4;
   var figs = [].slice.call(document.querySelectorAll('.duo-fig'));
   var hint = document.querySelector('[data-duo-hint]');
-  if (hint && coarse) hint.textContent = 'Press and drag on a photograph to look closer.';
+  if (hint && coarse) hint.textContent = 'Tap a photograph to look closer, or press and hold to move the loupe.';
   figs.forEach(function (fig) {
     var lens = fig.querySelector('.duo-lens'), big = fig.getAttribute('data-zoom'), loaded = false, active = false;
     function load() { if (loaded) return; loaded = true; lens.style.backgroundImage = 'url("' + big + '")'; }
@@ -27,14 +27,28 @@
     fig.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' || e.pointerType === 'pen') { load(); active = true; place(e); fig.classList.add('lens-on'); } });
     fig.addEventListener('pointermove', function (e) { if (active) place(e); });
     fig.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { active = false; fig.classList.remove('lens-on'); } });
-    /* touch: press and drag; a vertical swipe still scrolls the page */
+    /* touch: a swipe always scrolls the page (touch-action: pan-y). The loupe opens only on a tap (and stays until the
+       next tap or a scroll) or on a long press (and follows the finger until it lifts). */
+    var timer = 0, start = null, pinned = false;
+    var on = function (e) { load(); active = true; place(e); fig.classList.add('lens-on'); };
+    var off = function () { active = false; pinned = false; fig.classList.remove('lens-on'); };
     fig.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'touch') return;
-      load(); active = true; place(e); fig.classList.add('lens-on');
+      start = { x: e.clientX, y: e.clientY };
+      clearTimeout(timer); timer = setTimeout(function () { timer = 0; pinned = false; on(e); }, 380);
     });
-    var end = function (e) { if (e.pointerType === 'touch') { active = false; fig.classList.remove('lens-on'); } };
-    fig.addEventListener('pointerup', end);
-    fig.addEventListener('pointercancel', end);
+    fig.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'touch' || !start || active) return;
+      if (Math.abs(e.clientX - start.x) > 8 || Math.abs(e.clientY - start.y) > 8) { clearTimeout(timer); timer = 0; }
+    });
+    fig.addEventListener('pointerup', function (e) {
+      if (e.pointerType !== 'touch') return;
+      if (timer) { clearTimeout(timer); timer = 0; if (pinned) off(); else { on(e); pinned = true; } }   // a tap
+      else if (!pinned) off();                                                                               // the end of a long press
+      start = null;
+    });
+    fig.addEventListener('pointercancel', function () { clearTimeout(timer); timer = 0; start = null; off(); });
+    window.addEventListener('scroll', function () { if (pinned) off(); }, { passive: true });
     /* keyboard: the frame and caption show on focus (CSS); Enter opens the full photograph */
     fig.addEventListener('keydown', function (e) { if (e.key === 'Enter') window.open(big, '_blank', 'noopener'); });
   });

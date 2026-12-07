@@ -106,6 +106,7 @@
       rail.classList.toggle('show', first.top < vh * .6 && nt > vh * .55);
       rail.style.setProperty('--p', clamp((vh * .45 - first.top) / (last.bottom - first.top), 0, 1).toFixed(3));
       rlinks.forEach(function (a) { var on = a.getAttribute('data-ch') === active; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (rail.scrollWidth > rail.clientWidth + 2) { var cur = rail.querySelector('a.on'); if (cur && cur !== rail._cur) { rail._cur = cur; rail.scrollTo({ left: cur.offsetLeft - (rail.clientWidth - cur.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); } }
     }
   }
   var spyRaf = 0;
@@ -213,14 +214,14 @@
     var VD = {
       glass: {
         names: ['Melt', 'Gob', 'Form', 'Anneal', 'Inspect'],
-        meta: ['About 2,350 °F · 1,290 °C', 'About 2,200 °F · 1,200 °C', 'Leaves above 1,000 °F · 540 °C', '1,050 °F down to 390 °F', ''],
+        meta: ['About 1,290 °C', 'About 1,200 °C', 'Leaves above 540 °C', 'About 565 °C, down to 200 °C', ''],
         h: ['Sand becomes glass.', 'A measured piece.', 'Shaped in seconds.', 'Cooled slowly, on purpose.', 'Checked, bottle by bottle.'],
         p: [
-          'Raw materials are heated continuously in a furnace to about 2,350 °F (about 1,290 °C), until they melt.',
-          'The molten glass cools to about 2,200 °F (about 1,200 °C) in the forehearth, and is cut into gobs, each a measured portion for one bottle.',
-          'A gob drops into a blank mould. Air, or a plunger and then air, forms the neck, and a second mould blows the body. Forming takes a few seconds, and the bottle leaves the machine above 1,000 °F (about 540 °C).',
-          'The bottle is reheated to about 1,050 °F (about 565 °C), then cooled to about 390 °F (about 200 °C) over a long time, so that no stress is left in the glass.',
-          'A coating on the outside helps the glass resist scratches. Every bottle is checked for thickness, dimensions and appearance, and any that fail go back to the furnace to be melted again.'
+          'Sand and the other raw materials are heated in a furnace to about 1,290 °C, until they melt into glass.',
+          'The molten glass cools a little, to about 1,200 °C, and is cut into pieces called gobs: exactly enough glass for one bottle.',
+          'Each gob drops into a mould. Air shapes the neck, then a second mould blows out the body. It takes a few seconds, and the bottle leaves the machine still above 540 °C.',
+          'The bottle is warmed again to about 565 °C, then cooled slowly to about 200 °C, so the glass is even and strong all the way through.',
+          'A thin coating helps the glass resist scratches. Every bottle is checked for thickness, size and finish, and any that fail are melted down and made again.'
         ]
       },
       can: {
@@ -282,7 +283,7 @@
   /* ---------- VIII. the record ---------- */
   var rec = $('[data-rec]');
   if (rec) {
-    var PIECES = { INC: 'Incline', BLK: 'Black Water', HIM: 'Himalayan', GLD: 'Gold' };
+    var PIECES = { HSW: 'Himalayan Spring Water', BLK: 'Black Water', GLD: 'Gold Water' };
     var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var big = $('[data-rec-big]', rec), code = $('[data-rec-code]', rec), read = $('[data-rec-read]', rec);
     var cur = null, sel = 3;

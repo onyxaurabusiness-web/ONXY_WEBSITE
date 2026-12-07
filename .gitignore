@@ -2,3 +2,11 @@ node_modules
 .vercel
 .env*
 .DS_Store
+
+# QA screenshots and runs stay local (large)
+qa/before/
+qa/after/
+qa/test-results/
+qa/playwright-report/
+qa/*.log
+qa/lighthouse/*.html

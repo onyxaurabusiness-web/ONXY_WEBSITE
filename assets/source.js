@@ -164,6 +164,7 @@
         a.classList.toggle('on', on);
         if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
+      if (rail.scrollWidth > rail.clientWidth + 2) { var cur = rail.querySelector('a.on'); if (cur && cur !== rail._cur) { rail._cur = cur; rail.scrollTo({ left: cur.offsetLeft - (rail.clientWidth - cur.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); } }
     }
   }
   var spyRaf = 0;

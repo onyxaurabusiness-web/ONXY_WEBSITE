@@ -1,5 +1,5 @@
 /* ONYXAURA cart: state in localStorage, header count, slide-in drawer. Loaded on every page.
-   Prices come from /assets/catalogue.json. The server re-prices every order from the same file (api/_pricing.js). */
+   Prices come from /data/products.json. The server re-prices every order from the same file (api/_pricing.js). */
 (function () {
   'use strict';
   var KEY = 'oa-cart-v1';
@@ -13,15 +13,15 @@
   /* ---------- catalogue ---------- */
   function loadCatalogue() {
     if (catP) return catP;
-    catP = fetch('/assets/catalogue.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('catalogue'); return r.json(); }).then(function (c) {
+    catP = fetch('/data/products.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('catalogue'); return r.json(); }).then(function (c) {
       cat = c; idx = {};
       c.products.forEach(function (p) {
-        if (p.status === 'coming') return;
+        if (p.status !== 'enquire') return; // coming soon and private enquiry are shown, never sold here
         p.variants.forEach(function (v) {
           if (typeof v.price !== 'number') return;
           v.packs.forEach(function (pk) {
-            idx[v.sku + '.' + pk.units] = { id: v.sku + '.' + pk.units, productId: p.id, product: p.name, numeral: p.numeral, variant: v, pack: pk,
-              name: p.name + ' · ' + v.label + ' ' + v.volume, packLabel: pk.label, units: pk.units, price: packPrice(v, pk), img: pk.thumb || v.thumb || '' };
+            idx[v.sku + '.' + pk.units] = { id: v.sku + '.' + pk.units, productId: p.id, href: '/collection/' + p.collection + '/' + p.slug, product: p.name, variant: v, pack: pk,
+              name: p.name + ' · ' + v.label + (v.volume ? ' ' + v.volume : ''), packLabel: pk.label, units: pk.units, price: packPrice(v, pk), img: pk.thumb || v.thumb || '' };
           });
         });
       });
@@ -134,9 +134,9 @@
     body.innerHTML = t.lines.map(function (l) {
       var it = l.item;
       return '<div class="line" data-line="' + esc(l.id) + '">' +
-        '<a class="line-img" href="/collection/' + esc(it.productId) + '"><img src="' + esc(it.img) + '" alt="" loading="lazy"></a>' +
-        '<div class="line-main"><a class="line-name serif" href="/collection/' + esc(it.productId) + '">' + esc(it.product) + '</a>' +
-        '<span class="line-var">' + esc(it.variant.label) + ' ' + esc(it.variant.volume) + '</span>' +
+        '<a class="line-img" href="' + esc(it.href) + '"><img src="' + esc(it.img) + '" alt="" loading="lazy"></a>' +
+        '<div class="line-main"><a class="line-name serif" href="' + esc(it.href) + '">' + esc(it.product) + '</a>' +
+        '<span class="line-var">' + esc(it.variant.label) + (it.variant.volume ? ' ' + esc(it.variant.volume) : '') + '</span>' +
         '<span class="line-var">' + esc(it.packLabel) + ' &middot; ' + inr(it.price) + '</span>' +
         '<div class="qty sm" role="group" aria-label="Quantity"><button type="button" data-dec aria-label="One fewer">&minus;</button><output>' + l.qty + '</output><button type="button" data-inc aria-label="One more"' + (l.qty >= maxQty() ? ' disabled' : '') + '>+</button></div></div>' +
         '<div class="line-end"><span class="line-amt">' + inr(l.amount) + '</span><button type="button" class="link" data-rm>Remove</button></div></div>';

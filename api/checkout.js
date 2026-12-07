@@ -1,5 +1,5 @@
 // Vercel serverless function: POST /api/checkout
-// Validates the buyer's details, prices the order from assets/catalogue.json, records it (emailed to the team),
+// Validates the buyer's details, prices the order from data/products.json, records it (emailed to the team),
 // asks the payment gateway adapter for a hosted payment URL and returns it for the browser to redirect to.
 // Env: RESEND_API_KEY (optional, order notification), TO_EMAIL, FROM_EMAIL (same as /api/enquiry), PAYMENT_GATEWAY (see _gateway.js)
 const { quote } = require('./_pricing');

@@ -232,24 +232,27 @@
       outP.textContent = p < .04 ? 'Standing' : (p < .5 ? 'First glass' : (p < .93 ? 'Second glass' : 'Poured'));
       range.value = Math.round(p * 1000);
     }
+    // a plain button: tap, click, Enter or Space starts the pour and the same again pauses it.
+    // Nothing here holds the pointer, so a finger that lands on it can still scroll the page.
+    function label() {
+      hold.textContent = holding ? 'Pause' : (p >= 1 ? 'Pour again' : (p > 0.01 ? 'Continue' : 'Pour'));
+      hold.setAttribute('aria-pressed', holding ? 'true' : 'false');
+    }
     function loop(ts) {
       if (!holding) return;
       var dt = Math.min((ts - last2) / 1000, .05); last2 = ts;
       setP(p + dt / 7); raf3 = requestAnimationFrame(loop);
-      if (p >= 1) holding = false;
+      if (p >= 1) { holding = false; label(); }
     }
-    function begin() { touched = true; if (p >= 1) setP(0); holding = true; last2 = performance.now(); raf3 = requestAnimationFrame(loop); }
-    function end() { holding = false; cancelAnimationFrame(raf3); }
-    hold.addEventListener('pointerdown', function (e) { e.preventDefault(); begin(); try { hold.setPointerCapture(e.pointerId); } catch (er) {} });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { hold.addEventListener(n, end); });
-    hold.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !holding) { e.preventDefault(); begin(); } });
-    hold.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') end(); });
-    range.addEventListener('input', function () { touched = true; end(); setP(range.value / 1000); });
-    setP(0);
-    if (reduce) setP(1);
+    function begin() { touched = true; if (p >= 1) setP(0); holding = true; last2 = performance.now(); raf3 = requestAnimationFrame(loop); label(); }
+    function end() { holding = false; cancelAnimationFrame(raf3); label(); }
+    hold.addEventListener('click', function () { if (holding) end(); else begin(); });
+    range.addEventListener('input', function () { touched = true; end(); setP(range.value / 1000); label(); });
+    setP(0); label();
+    if (reduce) { setP(1); label(); }
     else onceVisible(pour, function () {   // one slow pour on first sight, unless the visitor has already taken over
       var t0 = performance.now();
-      (function demo(ts) { if (touched || holding) return; var k = clamp((ts - t0) / 9000, 0, 1); setP(k); if (k < 1) requestAnimationFrame(demo); })(t0);
+      (function demo(ts) { if (touched || holding) return; var k = clamp((ts - t0) / 9000, 0, 1); setP(k); if (k < 1) requestAnimationFrame(demo); else label(); })(t0);
     }, .5);
   }
 

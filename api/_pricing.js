@@ -1,19 +1,19 @@
-// Shared by api/checkout.js. Prices every order from assets/catalogue.json, never from the browser.
+// Shared by api/checkout.js. Prices every order from data/products.json, never from the browser.
 // The browser (assets/cart.js) mirrors this arithmetic for display only; keep the two in step.
-const cat = require('../assets/catalogue.json');
+const cat = require('../data/products.json');
 
 // a pack costs its own price when it has one (the box of six), otherwise the unit price times its units
 const packPrice = (v, pk) => (typeof pk.price === 'number' ? pk.price : v.price * pk.units);
 
 const items = {};
 cat.products.forEach(p => {
-  if (p.status === 'coming') return; // shown, but not on sale yet
+  if (p.status !== 'enquire') return; // coming soon and private enquiry: shown, never sold online
   p.variants.forEach(v => {
     if (typeof v.price !== 'number') return;
     v.packs.forEach(pk => {
       items[v.sku + '.' + pk.units] = {
         id: v.sku + '.' + pk.units, sku: v.sku, product: p.name,
-        name: p.name + ' · ' + v.label + ' ' + v.volume + ' · ' + pk.label,
+        name: p.name + ' · ' + v.label + (v.volume ? ' ' + v.volume : '') + ' · ' + pk.label,
         units: pk.units, price: packPrice(v, pk)
       };
     });

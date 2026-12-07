@@ -1,5 +1,5 @@
 /* ONYXAURA home. Seven screens, one idea each. */
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;background:#070707}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - var(--header-h));min-height:calc(100svh - var(--header-h));background:#070707}
 .hero .wrap{position:relative;z-index:1}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;filter:saturate(.72) contrast(1.04)}
 .hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,7,7,.72) 0%,rgba(7,7,7,.34) 52%,rgba(7,7,7,.10) 100%),linear-gradient(180deg,rgba(7,7,7,.5) 0%,rgba(7,7,7,0) 24%,rgba(7,7,7,0) 62%,#070707 100%)}
@@ -14,7 +14,7 @@
 
 /* 2. statement: words light up with scroll */
 .statement{height:190vh;padding:0;position:relative}
-.statement .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.statement .sticky{position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));height:calc(100svh - var(--header-h));display:flex;align-items:center}
 .statement .quote{font-size:clamp(34px,5.6vw,84px);line-height:1.1;max-width:20ch;margin:0 auto;text-align:center}
 .statement .w{opacity:.14;transition:opacity .6s var(--ease),color .6s}
 .statement .w.on{opacity:1}
@@ -25,7 +25,7 @@
 .bleed .overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,7,.82),rgba(7,7,7,.15) 60%),linear-gradient(0deg,rgba(7,7,7,.7),transparent 45%);display:flex;align-items:flex-end;padding:0 0 clamp(50px,7vw,100px)}
 .bleed .overlay h2{max-width:14ch;margin:20px 0 22px}
 .bleed .overlay p.lead{max-width:44ch}
-.tlink{display:inline-flex;align-items:center;gap:12px;margin-top:34px;font:600 13.5px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory);padding-bottom:6px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 1px no-repeat;transition:color .4s,gap .5s var(--ease)}
+.tlink{display:inline-flex;align-items:center;gap:12px;margin-top:34px;font:600 13.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ivory);padding-bottom:6px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 1px no-repeat;transition:color .4s,gap .5s var(--ease)}
 .tlink:hover{color:var(--gold);gap:20px}
 
 /* 4. craft */
@@ -43,19 +43,19 @@
 .piece .slot img{transition:transform 1.4s var(--ease)}
 .piece:hover .slot img{transform:scale(1.035)}
 .piece .meta{padding:28px 34px 0}
-.piece .num{font:italic 400 15px 'Bodoni Moda',serif;color:var(--gold);letter-spacing:.2em}
+.piece .num{font:500 15px var(--serif);color:var(--gold);letter-spacing:.2em}
 .piece h3{margin:10px 0 10px}
 .piece p{color:var(--mute);font-size:15px}
 .goldtile{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:46px 40px;margin-top:1px;border:1px solid var(--line);border-top:0;background:var(--obsidian);position:relative;transition:background .6s var(--ease);flex-wrap:wrap}
 .goldtile::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold)}
 .goldtile:hover{background:var(--charcoal)}
 .goldtile h3{font-size:clamp(34px,4vw,56px)}
-.goldtile h3 em{font:italic 400 15px 'Bodoni Moda',serif;color:var(--gold);letter-spacing:.2em;margin-right:18px;vertical-align:middle}
+.goldtile h3 em{font:500 15px var(--serif);color:var(--gold);letter-spacing:.2em;margin-right:18px;vertical-align:middle}
 .goldtile p{color:var(--mute)}
 
 /* 6. gold feature */
 .goldfeat{height:240vh;padding:0;position:relative;background:radial-gradient(ellipse 50% 60% at 62% 50%,rgba(197,179,88,.10),transparent 70%),#060606}
-.goldfeat .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.goldfeat .sticky{position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));height:calc(100svh - var(--header-h));display:flex;align-items:center}
 .goldfeat .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;width:100%}
 .goldfeat h2{font-size:clamp(80px,13vw,200px);line-height:.9;color:var(--gold)}
 .goldfeat p.lead{margin-top:30px;max-width:36ch}
@@ -65,7 +65,7 @@
 .goldfeat .bottle.live .foot-fallback{display:none}
 
 @media(max-width:1000px){
-  .hero{align-items:flex-end;padding:120px 0 64px}
+  .hero{align-items:flex-end;padding:48px 0 64px}
   .hero .stage{display:none}
   .hero .wrap{grid-template-columns:1fr}
   .hero-shade{background:linear-gradient(180deg,rgba(7,7,7,.55) 0%,rgba(7,7,7,.15) 30%,rgba(7,7,7,.55) 70%,#070707 100%)}
@@ -90,7 +90,7 @@
 .piece .meta{padding:26px 28px 0}
 .mrp-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .mrp-line i{font-style:normal;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.mrp-line b{font:400 24px 'Bodoni Moda',serif;color:var(--ivory)}
+.mrp-line b{font:500 24px var(--serif);color:var(--ivory)}
 .piece.soon .slot{display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#16130c 0,#060606 70%)}
 .piece.soon .slot img{position:absolute;inset:0}
 .piece.soon .soon-art{width:56%;height:auto;overflow:visible}

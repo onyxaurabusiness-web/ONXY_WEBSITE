@@ -9,7 +9,7 @@
   var text = $('ts-text'), count = $('ts-count'), note = $('formNote');
   var star = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
 
-  /* ?product=Incline pre-selects the water (links from product and order pages) */
+  /* ?product=Black%20Water pre-selects the water (links from product and order pages) */
   var pre = new URLSearchParams(location.search).get('product');
   if (pre) [].forEach.call(form.product.options, function (o) { if (o.value.toLowerCase().indexOf(pre.toLowerCase()) === 0 && !form.product.value) form.product.value = o.value; });
 

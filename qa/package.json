@@ -1,0 +1,12 @@
+{
+  "name": "onyxaura-qa",
+  "private": true,
+  "description": "Responsive and overlap checks for the OnyxAura site. Not deployed (see ../.vercelignore).",
+  "scripts": {
+    "before": "playwright test -c baseline.config.ts",
+    "test": "playwright test responsive.spec.ts --reporter=list"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

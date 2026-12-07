@@ -54,9 +54,9 @@
     emptyEl.hidden = true; co.hidden = false;
     linesEl.innerHTML = t.lines.map(function (l) {
       var it = l.item;
-      return '<div class="line" data-line="' + esc(l.id) + '"><a class="line-img" href="/collection/' + esc(it.productId) + '"><img src="' + esc(it.img) + '" alt="" loading="lazy"></a>' +
-        '<div class="line-main"><a class="line-name serif" href="/collection/' + esc(it.productId) + '">' + esc(it.product) + '</a>' +
-        '<span class="line-var">' + esc(it.variant.label) + ' ' + esc(it.variant.volume) + ' &middot; ' + esc(it.packLabel) + ' &middot; ' + cart.fmt(it.price) + '</span>' +
+      return '<div class="line" data-line="' + esc(l.id) + '"><a class="line-img" href="' + esc(it.href) + '"><img src="' + esc(it.img) + '" alt="" loading="lazy"></a>' +
+        '<div class="line-main"><a class="line-name serif" href="' + esc(it.href) + '">' + esc(it.product) + '</a>' +
+        '<span class="line-var">' + esc(it.variant.label) + (it.variant.volume ? ' ' + esc(it.variant.volume) : '') + ' &middot; ' + esc(it.packLabel) + ' &middot; ' + cart.fmt(it.price) + '</span>' +
         '<div class="qty sm" role="group" aria-label="Quantity"><button type="button" data-dec aria-label="One fewer">&minus;</button><output>' + l.qty + '</output><button type="button" data-inc aria-label="One more"' + (l.qty >= cat.maxPerLine ? ' disabled' : '') + '>+</button></div></div>' +
         '<div class="line-end"><span class="line-amt">' + cart.fmt(l.amount) + '</span><button type="button" class="link" data-rm>Remove</button></div></div>';
     }).join('');

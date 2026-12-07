@@ -37,12 +37,16 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   var mb = document.querySelector('.menu-btn');
-  function setMenu(open) {
+  // the phone menu covers the page below the bar: the page behind it is inert (so Tab stays in the menu) and does not scroll
+  function setMenu(open, refocus) {
     if (!nav || !mb) return;
+    var was = nav.classList.contains('open');
     nav.classList.toggle('open', open);
     mb.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (!open) closePanels();
+    ['main', '.foot', '.for-bar', '.toast'].forEach(function (s) { var el = document.querySelector(s); if (el) el.inert = open; });
+    if (open && !was) { var first = nav.querySelector('.pnav a, .pnav button'); if (first) first.focus({ preventScroll: true }); }
+    if (!open) { closePanels(); if (was && refocus) mb.focus(); }
   }
   function closePanels(except) {
     document.querySelectorAll('.mi.open').forEach(function (li) {
@@ -66,7 +70,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     closePanels();
-    if (nav && nav.classList.contains('open')) setMenu(false);
+    if (nav && nav.classList.contains('open')) setMenu(false, true);
     if (document.activeElement && document.activeElement.blur && document.activeElement.closest && document.activeElement.closest('.mi')) document.activeElement.blur();
   });
   window.addEventListener('resize', function () { if (window.innerWidth > 1180) setMenu(false); });

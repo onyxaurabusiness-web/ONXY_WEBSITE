@@ -1,4 +1,4 @@
-/* ONYXAURA shop: collection (filter, quick add) and product page (gallery, configurator, origin, pH and TDS scales). Needs cart.js. */
+/* ONYXAURA shop: collection cards (quick add) and product page (gallery, configurator, origin, pH and TDS scales). Needs cart.js. */
 (function () {
   'use strict';
   var cart = window.OACart;
@@ -21,45 +21,14 @@
     new IntersectionObserver(function (es) { if (es[0].isIntersecting) on(); else if (off) off(); }, { rootMargin: '120px 0px' }).observe(el);
   }
 
-  /* ================= collection ================= */
-  var grid = $('.pgrid');
-  if (grid) {
-    var cards = $$('.pcard');   // every range's grid
-    var fmtOf = function (c) { return $('.seg.mini button.on', c); };
-    var pick = function (card, btn) {
-      var imgs = JSON.parse(card.getAttribute('data-imgs') || '{}')[btn.dataset.format];
-      pressed($$('.seg.mini button', card), btn);
-      $('[data-amount]', card).textContent = cart.fmt(+btn.dataset.price);
-      if (imgs) {
-        var a = $('.pimg .a', card), b = $('.pimg .b', card);
-        a.src = imgs[0]; b.src = imgs[1];
-        a.alt = btn.dataset.alt || a.alt;
-      }
-    };
-    cards.forEach(function (card) {
-      $$('.seg.mini button', card).forEach(function (b) { b.addEventListener('click', function () { pick(card, b); }); });
-      var add = $('[data-add]', card);
-      if (add) add.addEventListener('click', function (e) {
-        var btn = e.currentTarget, f = fmtOf(card);
-        cart.add(f.dataset.sku + '.1', 1).then(function (ok) { if (ok) { flash(btn, 'Added'); cart.open(); } });
-      });
+  /* ================= collection cards (home page and /collection) ================= */
+  // every card that can be bought carries its one SKU; the rest link to an enquiry
+  $$('.pcard [data-add][data-sku]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      cart.add(btn.dataset.sku + '.1', 1).then(function (ok) { if (ok) { flash(btn, 'Added'); cart.open(); } });
     });
-    var count = $('[data-count]'), empty = $('[data-empty]');
-    $$('.shop-bar .seg button').forEach(function (fb) {
-      fb.addEventListener('click', function () {
-        var f = fb.dataset.f, n = 0;
-        pressed($$('.shop-bar .seg button'), fb);
-        cards.forEach(function (card) {
-          var has = f === 'all' || card.dataset.formats.split(' ').indexOf(f) > -1;
-          card.hidden = !has;
-          if (has) { n++; if (f !== 'all') { var tb = $('.seg.mini button[data-format="' + f + '"]', card); if (tb) pick(card, tb); } }
-        });
-        count.textContent = n + (n === 1 ? ' piece' : ' pieces');
-        empty.hidden = n > 0;
-      });
-    });
-    if (location.hash) { var t = $(location.hash); if (t && t.classList.contains('pcard')) setTimeout(function () { t.scrollIntoView({ block: 'center' }); }, 60); }
-  }
+  });
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t && t.classList.contains('pcard')) setTimeout(function () { t.scrollIntoView({ block: 'center' }); }, 60); }
 
   /* ================= product ================= */
   var dataEl = $('#pdp-data');
@@ -128,7 +97,7 @@
     $$('button', fmtBox).forEach(function (b) {
       b.addEventListener('click', function () {
         state.format = b.dataset.format; pressed($$('button', fmtBox), b);
-        paintPacks(); paintPrice(); buildThumbs(); setView(0); paintRange();
+        paintPacks(); paintPrice(); buildThumbs(); setView(0);
       });
     });
     packBox.addEventListener('click', function (e) {
@@ -167,11 +136,6 @@
     }
     thumbs.addEventListener('click', function (e) { var b = e.target.closest('button[data-view]'); if (b) setView(+b.dataset.view); });
     buildThumbs(); setView(0);
-    // the range follows the format (Black Water: glass is The Reserve, the can is The Everyday)
-    function paintRange() { var tag = $('[data-range]'), r = D.rangeByFormat && D.rangeByFormat[state.format]; if (tag && r) { tag.textContent = r.name; tag.setAttribute('href', '/collection#' + r.id); } }
-    // a link from the collection can ask for one format: /collection/black?format=can
-    var want = new URLSearchParams(location.search).get('format');
-    if (want && want !== state.format) { var wb = $('button[data-format="' + want + '"]', fmtBox); if (wb) wb.click(); }
 
     stage.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); setView(state.view + 1); }
@@ -223,10 +187,10 @@
     for (i = 0; i <= 14; i++) { t = document.createElement('span'); t.className = 'tick' + (i % 7 === 0 ? ' maj' : ''); t.style.left = pct(i); t.innerHTML = '<i>' + i + '</i>'; track.appendChild(t); }
     var bands = {};
     D.ranges.forEach(function (r) {
-      var b = document.createElement('div'); b.className = 'ph-band' + (r.id === D.id ? '' : ' ghost');
+      var b = document.createElement('div'); b.className = 'ph-band' + (r.id === D.water ? '' : ' ghost');
       b.style.left = pct(r.range[0]); b.style.width = ((r.range[1] - r.range[0]) / 14 * 100) + '%';
-      b.innerHTML = '<span><i class="n">' + r.numeral + '</i><i class="t">' + r.name + '</i></span>'; track.insertBefore(b, input); bands[r.id] = b;
-      if (r.id !== D.id) {
+      b.innerHTML = '<span>' + (r.numeral ? '<i class="n">' + r.numeral + '</i>' : '') + '<i class="t">' + r.name + '</i></span>'; track.insertBefore(b, input); bands[r.id] = b;
+      if (r.id !== D.water) {
         var c = document.createElement('button'); c.type = 'button'; c.setAttribute('aria-pressed', 'true'); c.textContent = r.name;
         c.addEventListener('click', function () { var on = c.getAttribute('aria-pressed') !== 'true'; c.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('off', !on); layoutLabels(); update(+input.value); });
         chips.appendChild(c);
@@ -249,7 +213,7 @@
     layoutLabels(); window.addEventListener('resize', layoutLabels);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutLabels);
     var r2 = function (r) { return r[0].toFixed(1) + ' to ' + r[1].toFixed(1); };
-    var me = D.ranges.filter(function (r) { return r.id === D.id; })[0];
+    var me = D.ranges.filter(function (r) { return r.id === D.water; })[0];
     function update(v) {
       cursor.style.left = pct(v);
       var hits = D.ranges.filter(function (r) { return v >= r.range[0] - 1e-9 && v <= r.range[1] + 1e-9 && !bands[r.id].classList.contains('off'); });
@@ -257,7 +221,7 @@
       var head = 'pH <b>' + v.toFixed(1) + '</b>. ', msg;
       if (hits.indexOf(me) > -1) msg = 'Inside ' + me.name + '’s target range of ' + r2(me.range) + '.';
       else if (hits.length) msg = 'That is ' + hits[0].name + '’s range, ' + r2(hits[0].range) + '. ' + me.name + ' sits at ' + r2(me.range) + '.';
-      else msg = (v < 7 ? 'Acidic side. ' : v > 7 ? 'Alkaline side. ' : 'Neutral. ') + me.name + ' sits at ' + r2(me.range) + '.';
+      else msg = (v < 7 ? 'Below neutral. ' : v > 7 ? 'Above neutral. ' : 'Neutral. ') + me.name + ' sits at ' + r2(me.range) + '.';
       read.innerHTML = head + msg;
     }
     input.addEventListener('input', function () { update(+input.value); });
@@ -277,7 +241,7 @@
     var pct = function (v) { return (v / MAX * 100) + '%'; };
     [0, 100, 200, 300, 400, 500, 600].forEach(function (n) { var t = document.createElement('span'); t.className = 'tick' + (n % 300 === 0 ? ' maj' : ''); t.style.left = pct(n); t.innerHTML = '<i>' + n + '</i>'; track.appendChild(t); });
     var bars = D.tds.map(function (r, k) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'tds-bar' + (r.id === D.id ? ' me' : '');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tds-bar' + (r.id === D.water ? ' me' : '');
       b.style.left = pct(r.range[0]); b.style.width = ((r.range[1] - r.range[0]) / MAX * 100) + '%'; b.style.setProperty('--row', k);
       b.innerHTML = '<span>' + r.name + '</span>'; b.setAttribute('aria-label', r.name + ': ' + r.range[0] + ' to ' + r.range[1] + ' ppm');
       track.appendChild(b); return { el: b, r: r };
@@ -292,6 +256,6 @@
       x.el.addEventListener('click', function () { say(x.r); });
       x.el.addEventListener('mouseenter', function () { say(x.r); });
     });
-    say(D.tds.filter(function (r) { return r.id === D.id; })[0] || D.tds[0]);
+    say(D.tds.filter(function (r) { return r.id === D.water; })[0] || D.tds[0]);
   }
 })();
