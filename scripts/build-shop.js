@@ -87,7 +87,7 @@ function card(p, hl = 3) {
   let foot;
   if (p.status === 'private-enquiry') foot = `<span class="price soon-p">By private enquiry</span><a class="btn ghost" href="/contact?seg=gold">Private enquiry</a>`;
   else if (p.status === 'coming-soon') foot = `<span class="price soon-p">Coming soon</span><a class="btn ghost" href="/contact?seg=other&amp;about=${p.slug}">Register interest</a>`;
-  else foot = `<span class="price-wrap"><span class="mrp caps">MRP</span><span class="price">${inr(fromPrice(p))}</span></span><button type="button" class="btn primary" data-add data-sku="${p.variants[0].sku}" aria-label="Add ${esc(p.name + ', ' + fmtLine(p).replace(' · ', ' '))} to cart">Add to cart</button>`;
+  else foot = `<span class="price-wrap"><span class="mrp caps">MRP</span><span class="price">${inr(fromPrice(p))}</span></span><button type="button" class="btn primary" data-add data-sku="${p.variants[0].sku}" aria-label="Add to cart: ${esc(p.name + ', ' + fmtLine(p).replace(' · ', ' '))}">Add to cart</button>`;
   return `<article class="pcard${p.status === 'coming-soon' ? ' soon' : ''}${p.status === 'private-enquiry' ? ' gold-card' : ''}" id="${p.id}">
     ${frame(p)}
     <div class="pbody">

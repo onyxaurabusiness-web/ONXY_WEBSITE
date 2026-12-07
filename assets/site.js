@@ -90,8 +90,8 @@
   if (stmt) {
     var q = stmt.querySelector('[data-words]');
     var words = q.textContent.trim().split(/\s+/);
-    q.setAttribute('aria-label', words.join(' '));
-    q.innerHTML = words.map(function (w) { return '<span class="w" aria-hidden="true">' + w + '</span>'; }).join(' ');
+    q.removeAttribute('aria-label');
+    q.innerHTML = '<span class="sr-only">' + words.join(' ') + '</span>' + words.map(function (w) { return '<span class="w" aria-hidden="true">' + w + '</span>'; }).join(' ');
     var spans = q.querySelectorAll('.w');
     var paint = function () {
       var r = stmt.getBoundingClientRect(), span = r.height - window.innerHeight;

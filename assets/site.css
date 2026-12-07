@@ -145,7 +145,7 @@ table.spec td:first-child{font-family:var(--serif);font-size:20px;color:var(--iv
 /* a solid bar of a fixed height: nothing shows through it, and every page starts below it (main is padded by --header-h) */
 .nav{position:fixed;inset:0 0 auto 0;z-index:var(--z-header);height:var(--header-h);border-bottom:1px solid rgba(138,122,53,.4)}
 .nav::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--obsidian)}
-@media(min-width:768px){@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav::before{background:rgba(7,7,7,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}}
+/* the header stays solid obsidian at every width (client feedback 4.1) */
 .nav.open::before{background:var(--obsidian)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:100%;gap:28px;max-width:1600px}
 .brand{display:flex;align-items:center;gap:12px;flex:none;min-height:44px}
@@ -274,7 +274,7 @@ body[data-page="collection"] .cart-btn,body[data-page="checkout"] .cart-btn,body
 html.drawer-lock{overflow:hidden}
 @media(max-width:1180px){.cart-btn{margin-left:auto;padding-left:0}.menu-btn{order:4}}
 /* narrow desktops: tighten the bar so the cart fits beside the menu */
-@media(min-width:1180.02px) and (max-width:1380px){
+@media(min-width:1180.02px) and (max-width:1600px){
   .nav .wrap{gap:14px}
   .wordmark{height:12px}
   .brand{gap:10px}
@@ -452,3 +452,9 @@ select option{background:var(--charcoal);color:var(--ivory)}
 .nf-links{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 28px;border-top:1px solid var(--line)}
 .nf-links a{display:inline-block;padding:14px 0;color:var(--ivory-muted);border-bottom:1px solid transparent}
 .nf-links a:hover,.nf-links a:focus-visible{color:var(--gold);border-color:var(--gold)}
+
+/* form controls and icon buttons use the brand type, never the browser default */
+button,input,select,textarea{font-family:inherit}
+
+/* text for screen readers only */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

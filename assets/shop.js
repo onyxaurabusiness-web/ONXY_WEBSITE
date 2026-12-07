@@ -38,11 +38,12 @@
   /* ---------- the origin: contour lines drift behind the source facts ---------- */
   var og = $('[data-origin]');
   if (og && window.OAWire && !reduce) {
-    var ocv = $('.origin-cv', og);
-    var cont = window.OAWire.Contours(ocv, { fps: 24, base: '232,215,138', index: '251,240,191', baseAlpha: .1, indexAlpha: .26 });
-    og.addEventListener('pointermove', function (e) { var r = og.getBoundingClientRect(); cont.setPointer(e.clientX - r.left, e.clientY - r.top, true); });
-    og.addEventListener('pointerleave', function () { cont.setPointer(0, 0, false); });
-    whileVisible(og, function () { cont.start(); }, function () { cont.stop(); });
+    var ocv = $('.origin-cv', og), cont = null;
+    // built only when the section first comes near, so it costs nothing while the page loads
+    var build = function () { if (!cont) cont = window.OAWire.Contours(ocv, { fps: 24, base: '232,215,138', index: '251,240,191', baseAlpha: .1, indexAlpha: .26 }); return cont; };
+    og.addEventListener('pointermove', function (e) { if (!cont) return; var r = og.getBoundingClientRect(); cont.setPointer(e.clientX - r.left, e.clientY - r.top, true); });
+    og.addEventListener('pointerleave', function () { if (cont) cont.setPointer(0, 0, false); });
+    whileVisible(og, function () { build().start(); }, function () { if (cont) cont.stop(); });
   }
 
   cart.ready().then(function (cat) {

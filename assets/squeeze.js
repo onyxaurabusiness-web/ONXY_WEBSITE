@@ -91,7 +91,7 @@
     b.setAttribute('role', 'tab');
     b.id = 'sq-tab-' + card.key;
     b.setAttribute('aria-controls', list.id);
-    b.setAttribute('aria-label', s.tag);
+    b.setAttribute('aria-label', String(s.card).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() || s.tag);  // the words on the panel, so the spoken name matches what is shown
     b.innerHTML =
       '<img class="sq-pic" src="' + s.base + (small() ? '-600' : '-960') + '.webp" alt="' + s.alt.replace(/"/g, '&quot;') + '" draggable="false" decoding="async" width="960" height="640">' +
       '<span class="sq-shade" aria-hidden="true"></span>' +

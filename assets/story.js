@@ -28,6 +28,7 @@
     ch.id = ch.id || 'bs-ch-' + i;
     ch.setAttribute('role', 'tabpanel');
     var li = document.createElement('li');
+    li.setAttribute('role', 'presentation');
     var b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('role', 'tab');

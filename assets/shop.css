@@ -164,7 +164,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,.pimg:focus-visi
 .drawer-empty .serif{font-size:30px}
 
 /* ---------- checkout and order ---------- */
-.co-wrap{padding:clamp(40px,6vw,72px) 0 clamp(70px,9vw,120px)}
+.co-wrap{padding:calc(var(--header-h) + clamp(40px,6vw,72px)) 0 clamp(70px,9vw,120px)}
 .co-wrap h1{font-size:clamp(40px,5vw,64px);margin-bottom:12px}
 .co-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,100px);align-items:start;margin-top:44px}
 .steps{display:flex;list-style:none;border:1px solid var(--line);margin-bottom:48px}
@@ -222,7 +222,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,.pimg:focus-visi
   .ph-band span .t{display:none}
   .ph-band span .n{display:inline}
   .gold-strip{grid-template-columns:1fr;gap:12px;padding:28px 24px}
-  .co-wrap{padding-top:32px}
+  .co-wrap{padding-top:calc(var(--header-h) + 32px)}
   .ph{margin-top:70px}
 }
 @media(max-width:640px){
@@ -313,7 +313,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,.pimg:focus-visi
 }
 
 /* the two collections on the collection page: Can and Premium Glass */
-.range-bar{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:clamp(56px,7vw,96px)}
+.range-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:clamp(56px,7vw,96px)}
 .range-bar a{display:flex;flex-direction:column;gap:8px;padding:26px 30px;background:var(--obsidian);transition:background .5s var(--ease)}
 .range-bar a:hover{background:var(--charcoal)}
 .range-bar .caps{color:var(--mute)}
@@ -383,3 +383,6 @@ button:focus-visible,summary:focus-visible,select:focus-visible,.pimg:focus-visi
 .mini-card .mimg{position:relative;background:#0b0b0b}
 .mini-card .mimg img{object-fit:contain;padding:6%}
 .mini-card .mimg.noimg{display:grid;place-items:center;padding:10px;text-align:center;font:500 16px/1.2 var(--serif);color:var(--ivory-muted)}
+
+/* the jump bar stacks on small phones so the longer collection name fits */
+@media(max-width:479px){.range-bar{grid-template-columns:minmax(0,1fr)}.range-bar b{font-size:24px}}
