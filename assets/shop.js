@@ -114,7 +114,7 @@
     $('[data-now]').addEventListener('click', function (e) { add(e.currentTarget, function () { location.href = '/checkout'; }); });
 
     /* ---------- gallery: the views follow the format, and the box of six has its own ---------- */
-    var stage = $('[data-stage]'), main = $('[data-main]'), thumbs = $('[data-thumbs]'), hint = $('[data-hint]');
+    var stage = $('[data-stage]'), main = $('[data-main]'), thumbs = $('[data-thumbs]'), hint = $('[data-hint]') || document.createElement('span');
     var views = function () { return D.packViews[itemId()] || D.views[state.format]; };
     var restHint = coarse ? 'Tap to look closer' : 'Move over the image to look closer';
     hint.textContent = restHint;

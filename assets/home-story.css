@@ -247,3 +247,7 @@
 .tm-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
 @media(max-width:900px){.tm-track{grid-auto-columns:86%}.tm-empty{grid-template-columns:1fr}.tm-ctrl{display:none}}
 .tm-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:22px}.tm-foot .tlink{margin-top:0}
+
+/* /story: the caption sits under the photograph, outside its frame */
+.duo-item{margin:0}
+.duo-item .duo-fig{display:block}
