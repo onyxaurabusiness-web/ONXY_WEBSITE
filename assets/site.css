@@ -447,3 +447,8 @@ figcaption.cap{margin-top:10px;font:600 12px/1.45 var(--sans);letter-spacing:.1e
 html{color-scheme:dark}
 input,select,textarea,button{color-scheme:dark}
 select option{background:var(--charcoal);color:var(--ivory)}
+
+/* the 404: quick ways back in */
+.nf-links{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 28px;border-top:1px solid var(--line)}
+.nf-links a{display:inline-block;padding:14px 0;color:var(--ivory-muted);border-bottom:1px solid transparent}
+.nf-links a:hover,.nf-links a:focus-visible{color:var(--gold);border-color:var(--gold)}
