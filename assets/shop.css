@@ -386,3 +386,69 @@ button:focus-visible,summary:focus-visible,select:focus-visible,.pimg:focus-visi
 
 /* the jump bar stacks on small phones so the longer collection name fits */
 @media(max-width:479px){.range-bar{grid-template-columns:minmax(0,1fr)}.range-bar b{font-size:24px}}
+/* ---------- the collection (2026-12-13): two collections, one product to a screen; its details arrive as you scroll ---------- */
+.cl-page{background:#070707}
+.cl-hero{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,104px);background:radial-gradient(70% 90% at 88% 0%,rgba(197,179,88,.16),rgba(197,179,88,0) 60%),radial-gradient(60% 70% at 0% 100%,rgba(197,179,88,.07),rgba(197,179,88,0) 60%),#070707}
+.cl-kick{margin-top:clamp(28px,5vw,56px)}
+.cl-hero h1{margin-top:14px;font-size:clamp(44px,1rem + 6.2vw,118px);line-height:.98;letter-spacing:-.025em;max-width:11ch}
+.cl-hero h1 em,.cl-head h2 em{font-style:italic;color:var(--gold)}
+.cl-hero .lead{margin-top:22px;max-width:40ch;color:var(--mute)}
+.cl-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:clamp(32px,5vw,56px)}
+.cl-bar a{display:flex;align-items:center;gap:18px;min-height:88px;padding:16px 22px;border:1px solid rgba(197,179,88,.32);border-radius:22px;background:linear-gradient(135deg,rgba(197,179,88,.12),rgba(197,179,88,0) 62%);transition:border-color .3s,transform .4s var(--ease)}
+.cl-bar a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.cl-bar-n{flex:none;min-width:1.4em;font:italic 500 34px/1 var(--serif);color:var(--gold)}
+.cl-bar-t{min-width:0}
+.cl-bar b{display:block;font:500 clamp(20px,1rem + .7vw,26px)/1.15 var(--serif)}
+.cl-bar small{display:block;margin-top:4px;font-size:13px;letter-spacing:.04em;color:var(--mute)}
+.cl-bar-go{margin-left:auto;flex:none;color:var(--gold);font-size:18px}
+.cl-head{padding:clamp(80px,11vw,150px) 0 clamp(44px,6vw,76px);text-align:center;background:radial-gradient(60% 80% at 50% 0%,rgba(197,179,88,.13),rgba(197,179,88,0) 66%),#070707;border-top:1px solid rgba(197,179,88,.18)}
+.cl-roman{font:italic 500 clamp(20px,1rem + .6vw,26px)/1 var(--serif);color:var(--gold)}
+.cl-head .caps{margin-top:14px}
+.cl-head h2{margin:14px auto 0;font-size:clamp(40px,1rem + 5.6vw,108px);line-height:.98;letter-spacing:-.025em;max-width:12ch}
+.cl-line{margin:20px auto 0;max-width:46ch;color:var(--mute)}
+.cl-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+.cl-list a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;font-size:14px;transition:border-color .3s,color .3s}
+.cl-list a:hover{border-color:var(--gold);color:var(--gold)}
+.cl-p{position:relative;height:170vh;height:170svh}
+.cl-pin{position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));height:calc(100svh - var(--header-h));overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+.cl-p[data-tone=black] .cl-pin{background:radial-gradient(55% 55% at 50% 44%,rgba(197,179,88,.17),rgba(197,179,88,0) 70%),#070707;color:var(--ivory)}
+.cl-p[data-tone=ivory] .cl-pin{background:radial-gradient(55% 55% at 50% 42%,#FFFFFF,rgba(255,255,255,0) 70%),radial-gradient(90% 70% at 0% 100%,rgba(197,179,88,.18),rgba(197,179,88,0) 60%),linear-gradient(180deg,#F5F2ED,#E8E1D5);color:#070707}
+.cl-p[data-tone=stone] .cl-pin{background:radial-gradient(55% 55% at 50% 42%,#E9E2D7,rgba(233,226,215,0) 70%),linear-gradient(180deg,#D7CEC0,#C3B7A4);color:#070707}
+.cl-p[data-tone=gold] .cl-pin{background:radial-gradient(50% 55% at 50% 42%,rgba(240,212,128,.36),rgba(197,179,88,0) 72%),linear-gradient(160deg,#241B0B 0%,#0C0A06 55%,#070707 100%);color:var(--ivory)}
+.cl-word{position:absolute;left:50%;top:38%;z-index:-1;margin:0;font:500 min(var(--ws),30svh)/.8 var(--serif);letter-spacing:-.03em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(197,179,88,.55);transform:translate3d(-50%,-50%,0);pointer-events:none;user-select:none}
+.cl-light .cl-word{-webkit-text-stroke-color:rgba(7,7,7,.22)}
+.cl-p[data-tone=gold] .cl-word{-webkit-text-stroke:1.2px rgba(236,210,136,.8)}
+.cl-fig{position:relative;flex:1 1 auto;min-height:0;margin:0;padding-top:clamp(10px,2.5svh,28px);display:flex;justify-content:center;transform-origin:50% 70%}
+.cl-fig img{display:block;height:100%;width:auto;max-width:88%;object-fit:contain;filter:drop-shadow(0 26px 34px rgba(0,0,0,.3))}
+.cl-info{flex:none;padding:8px var(--edge) clamp(16px,3.4svh,40px);text-align:center}
+.cl-n{font:500 13px var(--sans);letter-spacing:.2em;color:var(--gold)}
+.cl-light .cl-n{color:#74662B}
+.cl-n span{opacity:.6}
+.cl-fmt{margin-top:6px;font-size:14px;opacity:.72}
+.cl-name{margin-top:2px;font-size:clamp(30px,1rem + 3vw,60px);line-height:1.04;letter-spacing:-.015em}
+.cl-name a{color:inherit}
+.cl-desc{margin:8px auto 0;max-width:36ch;font-size:15px;line-height:1.55;opacity:.8}
+.cl-buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin-top:14px}
+.cl-price{font-size:17px;font-variant-numeric:tabular-nums}
+.cl-price small{margin-right:4px;font-size:12px;letter-spacing:.16em;opacity:.7}
+.cl-buy .btn{min-height:44px;padding:10px 22px;font-size:13px}
+.cl-more{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:inherit;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 11px)/100% 1px no-repeat}
+.cl-more:hover{color:var(--gold)}
+.cl-light .cl-more:hover{color:#74662B}
+.cl-light .btn.primary{background:#070707;border-color:#070707;color:#F4F1EC}
+.cl-light .btn.ghost{color:#070707;border-color:rgba(7,7,7,.45)}
+.cl-light .btn.primary:hover{background:#74662B;border-color:#74662B}
+.cl-notes{padding:clamp(48px,7vw,88px) 0;background:#070707}
+.cl-js .cl-p [data-r]{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.cl-js .cl-p [data-r].on{opacity:1;transform:none}
+.cl-js .cl-word,.cl-js .cl-fig{will-change:transform}
+@media(max-height:640px) and (max-width:899.98px){.cl-desc{display:none}}
+@media(min-width:900px){
+  .cl-pin{display:block}
+  .cl-word{top:50%;font-size:min(var(--ws),42svh)}
+  .cl-fig{position:absolute;inset:5% 0;padding:0}
+  .cl-info{position:absolute;left:var(--edge);bottom:clamp(36px,8svh,88px);max-width:min(34vw,440px);padding:0;text-align:left}
+  .cl-desc{margin-left:0}
+  .cl-buy{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.cl-p{height:auto}.cl-pin{position:relative;top:0}}

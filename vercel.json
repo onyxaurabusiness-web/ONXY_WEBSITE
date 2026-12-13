@@ -53,6 +53,11 @@
   ],
   "redirects": [
     {
+      "source": "/story",
+      "destination": "/#story",
+      "statusCode": 301
+    },
+    {
       "source": "/aviation",
       "destination": "/partnerships#aviation",
       "statusCode": 301

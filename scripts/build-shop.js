@@ -135,10 +135,127 @@ ${list.map((s, i) => `      <div class="hs-slide${i ? '' : ' on'}" role="group" 
 }
 const homeCollection = () => cat.collections.map(c => group(c, 3)).join('\n');
 
+/* ---------- the home page showcase: one product at a time, like a campaign (assets/landing.js) ----------
+   Gold Water is left out: it has its own section with the 3D bottle right after the showcase. */
+const canArt = `<svg class="sc-can" viewBox="0 0 200 260" aria-hidden="true" focusable="false"><path class="ln" d="M58 46C58 34 142 34 142 46V214C142 228 58 228 58 214Z"/><path class="ln dim" d="M58 46C58 58 142 58 142 46M66 40C66 30 134 30 134 40"/><path class="gd" d="M58 112C58 122 142 122 142 112M58 160C58 170 142 170 142 160"/><path class="ln dim" d="M84 34V28H116V34"/><path class="gd" d="M100 128C94 136 92 142 92 146A8 8 0 0 0 108 146C108 142 106 136 100 128Z"/></svg>`;
+function showcase() {
+  const list = cat.products.filter(p => p.status !== 'private-enquiry');
+  const two = i => String(i + 1).padStart(2, '0');
+  const word = p => p.name.split(' ')[0];
+  const pic = p => p.image
+    ? `<img src="${p.image}" alt="${esc(p.imageAlt)}" width="1000" height="1250" loading="lazy" decoding="async">`
+    : `<span class="sc-noimg">${canArt}<span class="caps">Coming soon</span></span>`;
+  const buy = p => {
+    if (p.status === 'coming-soon') return `<p class="sc-price"><span class="caps">Coming soon</span></p>
+            <a class="btn primary" href="/contact?seg=other&amp;about=${p.slug}">Register interest</a>`;
+    return `<p class="sc-price"><span class="caps">MRP</span> ${inr(fromPrice(p))}</p>
+            <button type="button" class="btn primary" data-add data-sku="${p.variants[0].sku}" aria-label="Add to cart: ${esc(p.name + ', ' + fmtLine(p).replace(' · ', ' '))}">Add to cart</button>`;
+  };
+  return `<div class="sc" data-showcase aria-roledescription="carousel" aria-label="The collection">
+    <div class="wrap"><div class="sc-tabs" role="group" aria-label="Choose a water">
+${list.map((p, i) => `      <button type="button" class="sc-tab" data-sc-tab="${i}"${i ? '' : ' aria-current="true"'}><b>${esc(p.name)}</b><span>${esc(coll(p.collection).short)}</span></button>`).join('\n')}
+    </div></div>
+    <div class="sc-stage">
+${list.map((p, i) => `      <article class="sc-slide${i ? '' : ' on'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${list.length}: ${esc(p.name)}, ${esc(coll(p.collection).short)}"${i ? ' aria-hidden="true" inert' : ''}>
+        <p class="sc-word" aria-hidden="true">${esc(word(p))}</p>
+        <div class="wrap sc-grid">
+          <div class="sc-info sc-move">
+            <p class="kicker">${esc(coll(p.collection).name)}${p.eyebrow ? ' &middot; ' + esc(p.eyebrow) : ''}</p>
+            <h3 class="sc-name"><a href="${href(p)}">${esc(p.name)}</a></h3>
+            <p class="sc-meta">${esc(fmtLine(p))}</p>
+            <p class="sc-desc">${esc(p.shortDescription)}</p>
+          </div>
+          <figure class="sc-pic sc-move">${pic(p)}</figure>
+          <div class="sc-buy sc-move">
+            ${buy(p)}
+            <a class="tlink" href="${href(p)}">Discover the water <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </article>`).join('\n')}
+    </div>
+    <div class="wrap sc-ctl">
+      <button type="button" class="sc-arrow" data-sc-prev aria-label="Previous water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+      <p class="sc-count" aria-hidden="true"><b>${two(0)}</b><span>/ ${two(list.length - 1)}</span></p>
+      <span class="sc-bar" aria-hidden="true"><i style="transform:scaleX(${(1 / list.length).toFixed(3)})"></i></span>
+      <button type="button" class="sc-arrow" data-sc-next aria-label="Next water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>`;
+}
+
 /* ---------- the header menu's collection list ---------- */
 const menuList = () => cat.collections.map(c => `<li class="mgroup"><a href="/collection#${c.id}"><b>${esc(c.name)}</b><span>${byColl(c.id).map(p => esc(p.name)).join(' &middot; ')}</span></a></li>`).join('\n              ');
 
 /* ---------- collection ---------- */
+/* ---------- the collection page (2026-12-13): two collections, one product to a screen; its details arrive as you scroll.
+   The cut-outs are the client's own PNGs, saved as lossless WebP. The one-line purposes are drafts from Kunal's notes:
+   TODO(client) confirm the wording. No volumes are shown here: the labels in the photographs and the catalogue still differ. */
+const CL = {
+  'black-water-can': { o: 1, img: 'black-water-can', tone: 'stone', word: 'Black', type: 'Can', line: 'Easy to hold and easy to carry: for long days, gym bags and the tray table.' },
+  'himalayan-spring-water-can': { o: 2, img: 'himalayan-water-can', tone: 'black', word: 'Himalayan', type: 'Can', line: 'Made to travel with you, from the morning run to the departure gate.' },
+  'coconut-water-can': { o: 3, img: 'coconut-water-can', tone: 'ivory', word: 'Coconut', type: 'Can', line: 'For fasting days, festival days and long days away from home.' },
+  'black-water-glass': { o: 1, img: 'black-water-glass', tone: 'black', word: 'Black', type: 'Glass bottle', line: 'Black, in glass: the bottle that sets the tone of the table.' },
+  'himalayan-spring-water-glass': { o: 2, img: 'himalayan-water-glass', tone: 'ivory', word: 'Himalayan', type: 'Glass bottle', line: 'Clear glass for the table, the cabin and the private dinner.' },
+  'gold-water': { o: 3, img: 'gold-water', tone: 'gold', word: 'Gold', type: 'Made to order', line: 'A gift for weddings, festivals and the moments worth marking.' }
+};
+const CLDIM = {"black-water-can":[1080,1920],"black-water-glass":[1080,1920],"himalayan-water-glass":[1080,1920],"himalayan-water-can":[1080,1920],"gold-water":[1080,1920],"coconut-water-can":[1080,1920]};
+Object.values(CL).forEach(m => { const d = CLDIM[m.img]; if (d) { m.w = d[0]; m.h = d[1]; } });
+
+function clPanel(p, i, n) {
+  const m = CL[p.id] || { tone: 'black', word: p.name.split(' ')[0], type: coll(p.collection).short, line: p.shortDescription };
+  const light = m.tone === 'ivory' || m.tone === 'stone';
+  const ws = (92 / (m.word.length * 0.56)).toFixed(1) + 'vw';   // the outlined word is sized to its length
+  let buy, more = [href(p), 'Explore ' + p.name];
+  if (p.status === 'private-enquiry') { buy = `<span class="cl-price">By private enquiry</span><a class="btn primary" href="${href(p)}">Discover Gold Water</a>`; more = ['/contact?seg=gold', 'Make a private enquiry']; }
+  else if (p.status === 'coming-soon') buy = `<span class="cl-price">Coming soon</span><a class="btn ghost" href="/contact?seg=other&amp;about=${p.slug}">Register interest</a>`;
+  else buy = `<span class="cl-price"><small>MRP</small> ${inr(fromPrice(p))}</span><button type="button" class="btn primary" data-add data-sku="${p.variants[0].sku}" aria-label="Add to cart: ${esc(p.name + ', ' + m.type.toLowerCase())}">Add to cart</button>`;
+  const img = m.img ? `<img src="/assets/slider/${m.img}-1080.webp" srcset="/assets/slider/${m.img}-540.webp 540w, /assets/slider/${m.img}-1080.webp 1080w" sizes="(min-width: 900px) 36vw, 76vw" alt="OnyxAura ${esc(p.name)}, ${esc(m.type.toLowerCase())}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async">` : '';
+  return `<article class="cl-p${light ? ' cl-light' : ''}" id="${p.id}" data-tone="${m.tone}" aria-labelledby="${p.id}-h">
+  <div class="cl-pin">
+    <p class="cl-word" aria-hidden="true" style="--ws:${ws}">${esc(m.word)}</p>
+    <figure class="cl-fig">${img}</figure>
+    <div class="cl-info">
+      <p class="cl-n" data-r>${String(i + 1).padStart(2, '0')} <span>/ ${String(n).padStart(2, '0')}</span></p>
+      <p class="cl-fmt" data-r>${esc(m.type)}</p>
+      <h3 class="cl-name" id="${p.id}-h" data-r><a href="${href(p)}">${esc(p.name)}</a></h3>
+      <p class="cl-desc" data-r>${esc(m.line)}</p>
+      <div class="cl-buy" data-r>${buy}</div>
+      <a class="cl-more" href="${more[0]}" data-r>${esc(more[1])} <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</article>`;
+}
+
+function clMain() {
+  const roman = ['I', 'II', 'III'];
+  const sorted = id => byColl(id).slice().sort((a, b) => (CL[a.id] ? CL[a.id].o : 9) - (CL[b.id] ? CL[b.id].o : 9));
+  const nameHtml = n => esc(n).replace(/ (Collection)$/, ' <em>$1</em>');
+  return `<section class="cl-hero">
+  <div class="wrap">
+    <nav class="crumbs small" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Collection</span></nav>
+    <p class="caps gold cl-kick">The collection</p>
+    <h1>Two collections. <em>One standard.</em></h1>
+    <p class="lead">Cans to carry through the day, and glass for the table and the moments worth marking. Scroll, and each one comes forward.</p>
+    <nav class="cl-bar" aria-label="Collections">${cat.collections.map((c, k) => `<a href="#${c.id}"><span class="cl-bar-n" aria-hidden="true">${roman[k]}</span><span class="cl-bar-t"><b>${esc(c.name)}</b><small>${byColl(c.id).length} pieces &middot; ${c.id === 'can' ? 'in cans' : 'in glass'}</small></span><span class="cl-bar-go" aria-hidden="true">&darr;</span></a>`).join('')}</nav>
+  </div>
+</section>
+${cat.collections.map((c, k) => { const list = sorted(c.id); return `<section class="cl-range" id="${c.id}" aria-labelledby="${c.id}-h">
+  <header class="cl-head"><div class="wrap">
+    <p class="cl-roman" aria-hidden="true">${roman[k]}</p>
+    <p class="caps gold">${esc(c.eyebrow)}</p>
+    <h2 id="${c.id}-h">${nameHtml(c.name)}</h2>
+    <p class="cl-line">${esc(c.line)}</p>
+    <ul class="cl-list">${list.map(p => `<li><a href="#${p.id}">${esc(p.name)}</a></li>`).join('')}</ul>
+  </div></header>
+${list.map((p, i) => clPanel(p, i, list.length)).join('\n')}
+</section>`; }).join('\n')}
+<section class="cl-notes">
+  <div class="wrap">
+    <p class="note">All prices are MRP, inclusive of all taxes. Gold Water is made to order and offered by private enquiry only.</p>
+    <p class="small venue-line">Ordering for a hotel, an airline or an office? <a class="link" href="/contact?seg=corporate">Write to us.</a></p>
+  </div>
+</section>`;
+}
+
 function collectionPage() {
   const title = 'The Collection: Cans and Premium Glass | OnyxAura';
   const desc = 'Luxury packaged water from India: Himalayan Spring Water and Black Water in clear cans and premium glass bottles, Coconut Water soon, and Gold Water by enquiry.';
@@ -150,26 +267,13 @@ function collectionPage() {
   ] };
   return head({ title, desc, path: '/collection', ld, og: { src: '/assets/products/collection-og.jpg', w: 1200, h: 630, alt: 'OnyxAura Himalayan Spring Water in glass, Black Water in a clear can and Himalayan Spring Water in a clear can, side by side on black.' } }) + `<body data-page="collection" class="shop-page">
 <!--HEADER--><!--/HEADER-->
-<main id="main">
-<section class="page-hero shop-hero">
-  <div class="wrap">
-    <nav class="crumbs small" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Collection</span></nav>
-    <h1>The Collection.</h1>
-    <p class="lead">Six pieces in two collections: clear cans to carry, and premium glass bottles for the table. Spring water from the Himalaya, filtered and sealed in our own plant near Bengaluru.</p>
-    <nav class="range-bar" aria-label="Collections">${cat.collections.map(c => `<a href="#${c.id}"><span class="caps">${byColl(c.id).length} pieces</span><b class="serif">${esc(c.name)}</b></a>`).join('')}</nav>
-  </div>
-</section>
-<section class="shop-sec">
-  <div class="wrap">
-${cat.collections.map(c => group(c, 2)).join('\n')}
-    <p class="note" style="margin-top:44px">All prices are MRP, inclusive of all taxes. Gold Water is made to order and offered by private enquiry only.</p>
-    <p class="small venue-line">Ordering for a hotel, an airline or an office? <a class="link" href="/contact?seg=corporate">Write to us.</a></p>
-  </div>
-</section>
+<main id="main" class="cl-page">
+${clMain()}
 </main>
 <!--FOOTER--><!--/FOOTER-->
 <script src="/assets/site.js"></script>
 <script src="/assets/shop.js" defer></script>
+<script src="/assets/collection.js" defer></script>
 </body>
 </html>
 `;
@@ -353,5 +457,5 @@ function write() {
   return made.length;
 }
 
-module.exports = { write, cat, card, group, slides, homeCollection, menuList, pages, orgLd, siteLd, SITE, href };
+module.exports = { write, cat, card, group, slides, homeCollection, showcase, menuList, pages, orgLd, siteLd, SITE, href };
 if (require.main === module) console.log('shop: collection + ' + write() + ' product pages');

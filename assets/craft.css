@@ -209,3 +209,11 @@ html:not(.js) .stations{grid-template-columns:1fr}
   .spec-table tbody th{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
   .spec-table td:nth-of-type(2){font-size:14px}
 }
+/* the opening film (2026-12-13): the client's own footage of the line, full screen behind the title, as on The Source */
+.c-hero.c-film{min-height:calc(100vh - var(--header-h));min-height:calc(100svh - var(--header-h));padding-top:clamp(48px,8vw,96px)}
+.c-film .c-hero-in{grid-template-columns:1fr}
+.c-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-4;background:#070707}
+.c-shade{position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(7,7,7,.82) 0%,rgba(7,7,7,.48) 46%,rgba(7,7,7,.12) 100%),linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 42%),linear-gradient(180deg,rgba(7,7,7,.55) 0%,rgba(7,7,7,0) 24%)}
+.c-pause{position:absolute;right:var(--edge);bottom:clamp(30px,5vh,52px);z-index:2;min-height:44px;padding:12px 18px;background:rgba(7,7,7,.5);border:1px solid rgba(244,241,236,.4);border-radius:999px;color:var(--ivory);font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
+.c-pause:hover{background:var(--ivory);color:var(--obsidian)}
+@media(max-width:767.98px){.c-shade{background:linear-gradient(0deg,rgba(7,7,7,.96) 0%,rgba(7,7,7,.6) 55%,rgba(7,7,7,.35) 100%)}.c-pause{bottom:auto;top:16px}}

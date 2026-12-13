@@ -85,3 +85,52 @@ from the deployment page in Vercel.
 
 ## Test results
 (filled in below)
+
+## Home page redesign (12 December 2026)
+- The home page now tells the whole story on one page, in this order:
+  1. Cabin to Sky: SVG and a small script, no video; a still first frame with reduced motion.
+  2. The ritual of water: three jharokha arches, Welcome, Journey and Gather.
+  3. The founder's story, in Kunal's words: the gym floor, the hotel table and the cockpit; the belief and the vision.
+  4. Origin and craft: Origin, Preparation, Packaging and Record, with no process claims.
+  5. The collection showcase: one water at a time, with arrows, keys and swipe; it never turns by itself.
+  6. Gold in 3D.
+  7. Where you'll find us.
+  8. Testimonials.
+  9. Partnership and enquiry.
+- `/story` is retired. Its text was compared line by line with the new home page, and the founder's words moved across.
+  `/story` now redirects (301) to `/#story`, and the menu and footer link to `/#story`.
+- Left out on purpose, because the redesign brief rules these claims out:
+  - "The Himalaya, in numbers" (the four spring figures and "our water begins as Himalayan snow");
+  - the altitude and rock paragraph;
+  - the filtration steps and "seven stations".
+  The loupe and squeeze effects went with them.
+- Removed, because only `/story` used them: `story.html`, `assets/story.js`, `assets/squeeze.js`, `assets/home-duo.js`,
+  `assets/home-story.css`, `assets/front.js`, `assets/front.css`, `assets/himalaya/` (16 files) and `assets/video/hero-*` (4 files).
+- New files: `assets/landing.css` and `assets/landing.js`. They have new names, so a cached old script never meets the new page.
+  The showcase is built from `data/products.json` (`showcase()` in `scripts/build-shop.js`, `<!--SHOWCASE-->` marker).
+- The home page loads only `site.css` and `landing.css` up front. The cart drawer loads `shop.css` when it first opens.
+- On a low-end phone (data saver on, under 4 GB of memory or under 4 cores), the Gold bottle stays a photograph until
+  "Turn it in 3D" is tapped.
+- Head: a new title and description, plus og:image:alt and og:locale. The Organization description no longer says
+  "filtered, balanced and sealed in Bengaluru".
+- Still open, outside the home page: the collection page, the product pages, `/source` and `/craft` still describe our
+  own plant, filtration stages and altitudes. These conflict with the redesign brief's claim rules and need the client's decision.
+
+## Home page v2 (2026-12-13, not committed)
+
+- New order: Cabin to Sky, the statement, Respecting the old (the client's film at full resolution), the collection (three waters, one at a time), our story in four parts, Gold (all in gold, liquid-gold background after React Bits' Silk), partnership.
+- Removed from the home page: the ritual, origin, the old showcase, where, testimonials and "The road ahead". "Our Story" is out of the header menu; the footer link and /story stay.
+- Opening: the window and the sky stay hidden until they are placed, so nothing jumps on load; the first scroll no longer stalls; the tagline stays on one line from 280 to 1920 px wide.
+- Black Water glass MRP is now ₹1,200 in data/products.json (was ₹999); the product pages were rebuilt with it.
+- To confirm with the client (marked TODO(client) in index.html): the purpose lines for the Black Water can, Coconut and Gold, the Celebrations card, story photography, and the volumes printed on the bottle labels.
+
+## Round v3 (2026-12-13, not committed)
+- Header: a floating pill with a fine gold edge and a soft glow; "Private Enquiry" is an ivory pill. Menu panels have rounded corners.
+- Footer: rebuilt to the client brief: a dark card (Water, Elevated., Instagram, email) and an ivory card (Explore, Experiences, Company, "Partner with us"), with an OnyxAura watermark. Fine Dining has no page, so Corporate is shown in its place. LinkedIn, Facebook and YouTube are TODO(client): no links until the pages exist.
+- Rounded corners across the site: buttons are pills; cards, photos, panels and fields have 10 to 26 px corners. Full-width sections and hero films stay square.
+- Collection page: two collections, "The Journey Collection" (Black Water, Himalayan Spring Water and Coconut Water cans) and "The Reserve Collection" (Black Water and Himalayan Spring Water glass, Gold Water). Each product holds the screen with its name outlined behind it; its format, name, purpose, price and buttons arrive as you scroll. Purpose lines are TODO(client) drafts. Add to cart works from the panels.
+- Craft: the hero plays the client's own film of the line (paused off-screen, with a pause button; reduced motion and Save-Data keep the still). The "Sources" block is removed; so is "Field notes and sources" on The Source.
+- Partnerships: a careers note above the footer, "Join OnyxAura", with "Apply now" opening the client's Google Form in a new tab.
+- Home: the glitch when scrolling back up through the opening is fixed (the zoom now moves the drawing's view instead of stretching a layer ten times; slowest frame 257 ms to 14 ms). The light sections and the ivory and stone slides have soft warm gradients. The story opener's title now rises onto the photograph as it opens and stays there.
+- Footer, second version (same day, client's wave-footer reference): the two-card footer is replaced by a compact dark footer with two slow gold waves, a rounded top edge rising over the page, the brand line, "Partner with us", Instagram and email, Explore, The house and Contact links, and the legal line. Built in the site's own HTML and CSS (no React, Tailwind or shadcn). The waves move only while the footer is on screen and stay still with reduced motion. The reference's sample address, phone, Twitter/Facebook links and newsletter form are left out (no real details or signup behind them). Height: about half a screen on desktop, 65% on tablets, 65 to 81% on phones. The phone menu and the product page's sticky buy bar now recognise the new footer again.
+- Photos (same day, client Drive folder): the story steps now show the Black Water can on the gym floor, a pour at a dinner table (The hotel table) and a crystal glass by the cabin window (The cockpit); the Gold card shows Gold Water on a cabin table; the Gold page band "Made to stay in view" shows the Gold bottle on black marble. The Coconut card shows the whole can on phones. The Black Water bottle shot on marble is not used yet (its card is about the can).

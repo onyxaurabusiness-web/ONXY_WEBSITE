@@ -23,7 +23,7 @@
 
   /* ================= collection cards (home page and /collection) ================= */
   // every card that can be bought carries its one SKU; the rest link to an enquiry
-  $$('.pcard [data-add][data-sku]').forEach(function (btn) {
+  $$('.pcard [data-add][data-sku], .cl-p [data-add][data-sku], [data-showcase] [data-add][data-sku]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       cart.add(btn.dataset.sku + '.1', 1).then(function (ok) { if (ok) { flash(btn, 'Added'); cart.open(); } });
     });
@@ -163,7 +163,7 @@
     paintPacks(); paintPrice();
 
     /* ---------- sticky buy bar (phones and tablets) ---------- */
-    var sticky = $('[data-sticky]'), row = $('[data-buyrow]'), foot = $('.foot');
+    var sticky = $('[data-sticky]'), row = $('[data-buyrow]'), foot = $('.wfoot');
     if (sticky && row) {
       sticky.hidden = false;
       var tick = false;

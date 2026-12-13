@@ -44,7 +44,7 @@
     nav.classList.toggle('open', open);
     mb.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.documentElement.style.overflow = open ? 'hidden' : '';
-    ['main', '.foot', '.for-bar', '.toast'].forEach(function (s) { var el = document.querySelector(s); if (el) el.inert = open; });
+    ['main', '.foot', '.wfoot', '.for-bar', '.toast'].forEach(function (s) { var el = document.querySelector(s); if (el) el.inert = open; });
     if (open && !was) { var first = nav.querySelector('.pnav a, .pnav button'); if (first) first.focus({ preventScroll: true }); }
     if (!open) { closePanels(); if (was && refocus) mb.focus(); }
   }
@@ -187,11 +187,21 @@
     });
   }
 
-  /* the Gold bottle on the home page: the model from the Gold page, turning slowly (assets/gold-bottle.js) */
+  /* the Gold bottle on the home page: the model from the Gold page, turning slowly (assets/gold-bottle.js).
+     On a low-end phone (data saver on, under 4 GB of memory or under 4 cores) the photograph stays
+     and the 3D model loads only when "Turn it in 3D" is tapped. */
   var g3 = document.getElementById('gold3d');
-  if (g3) whenNear(g3, function () {
-    import('/assets/gold-bottle.js').then(function (m) { m.mount(g3, { auto: !reduce, yaw: -.6, zoom: 1.02, shadow: true, exposure: 1.08, backdrop: { glow: '#c5b358', a0: .11, t1: .9, a1: 0, t2: .91, size: [.9, .7] } }); }).catch(function () {});
-  }, 600);
+  if (g3) {
+    var mount3d = function () {
+      import('/assets/gold-bottle.js').then(function (m) { m.mount(g3, { auto: !reduce, yaw: -.6, zoom: 1.02, shadow: true, exposure: 1.08, backdrop: { glow: '#c5b358', a0: .11, t1: .9, a1: 0, t2: .91, size: [.9, .7] } }); }).catch(function () {});
+    };
+    var nc = navigator.connection, on3d = document.querySelector('[data-3d-on]');
+    var lowEnd = (nc && nc.saveData) || (navigator.deviceMemory && navigator.deviceMemory < 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4);
+    if (lowEnd && on3d) {
+      on3d.hidden = false;
+      on3d.addEventListener('click', function () { on3d.hidden = true; mount3d(); }, { once: true });
+    } else whenNear(g3, mount3d, 600);
+  }
 
   /* line drawings draw themselves the first time they are seen */
   var arts = document.querySelectorAll('.soon-art');
@@ -229,4 +239,10 @@
     }, { threshold: .5 });
     counts.forEach(function (el) { el.textContent = '0'; co.observe(el); });
   }
+})();
+
+/* the footer's waves move only while the footer is on screen; reduced motion keeps them still (in CSS) */
+(function () {
+  var f = document.querySelector('.wfoot');
+  if (f && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { f.classList.toggle('wf-live', es[0].isIntersecting); }).observe(f);
 })();

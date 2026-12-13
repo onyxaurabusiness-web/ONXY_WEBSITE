@@ -318,3 +318,15 @@
     cur = make(); paintRec();
   }
 })();
+/* the opening film (2026-12-13): muted and looping, paused off-screen, in a hidden tab and on request; reduced motion and Save-Data keep the still */
+(function () {
+  var v = document.querySelector('.c-video'), b = document.querySelector('.c-pause');
+  if (!v) return;
+  var still = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
+  if (still) { v.removeAttribute('autoplay'); v.pause(); return; }
+  var held = false;
+  function play() { if (!held && !document.hidden) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } }
+  if (b) { b.hidden = false; b.addEventListener('click', function () { held = !held; b.setAttribute('aria-pressed', String(held)); b.textContent = held ? 'Play motion' : 'Pause motion'; if (held) v.pause(); else play(); }); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) play(); else v.pause(); }).observe(v);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else play(); });
+})();

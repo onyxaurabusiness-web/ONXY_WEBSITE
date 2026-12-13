@@ -125,6 +125,7 @@ for (const f of pages) {
        .replace(rtRe, () => '<!--RT-->' + (rt[path.basename(f, '.html')] || '') + '<!--/RT-->')
        .replace(/<!--SLIDES-->[\s\S]*?<!--\/SLIDES-->/, () => '<!--SLIDES-->\n' + shop.slides() + '\n<!--/SLIDES-->')
        .replace(/<!--COLLECTION-->[\s\S]*?<!--\/COLLECTION-->/, () => '<!--COLLECTION-->\n' + shop.homeCollection() + '\n<!--/COLLECTION-->')
+       .replace(/<!--SHOWCASE-->[\s\S]*?<!--\/SHOWCASE-->/, () => '<!--SHOWCASE-->\n' + shop.showcase() + '\n<!--/SHOWCASE-->')
        .replace(/<link rel="icon" href="\/assets\/logo-mark\.svg" type="image\/svg\+xml">/, '<!--ICONS--><!--/ICONS-->')
        .replace(/<!--ICONS-->[\s\S]*?<!--\/ICONS-->/, () => '<!--ICONS-->' + ICONS + '<!--/ICONS-->');
   h = siteLd(h);

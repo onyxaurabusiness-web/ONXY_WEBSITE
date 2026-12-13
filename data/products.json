@@ -20,17 +20,17 @@
   "collections": [
     {
       "id": "can",
-      "name": "Can Collection",
+      "name": "The Journey Collection",
       "short": "Can",
-      "eyebrow": "The Can Collection",
+      "eyebrow": "Collection I · In cans",
       "line": "Clear cans for the gym, the road and the office: the same standard of water, made to travel with you.",
       "slide": { "title": "Made to travel.", "line": "Himalayan Spring Water and Black Water in clear cans, with Coconut Water on its way.", "image": "/assets/products/himalayan-spring-water-can.jpg", "alt": "OnyxAura Himalayan Spring Water in a clear 500 ml can" }
     },
     {
       "id": "glass",
-      "name": "Premium Glass Bottle Collection",
+      "name": "The Reserve Collection",
       "short": "Glass",
-      "eyebrow": "The Premium Glass Bottle Collection",
+      "eyebrow": "Collection II · In glass",
       "line": "Glass for the finest tables, cabins and private homes, and Gold Water, made to order and numbered.",
       "slide": { "title": "Set on the table.", "line": "Himalayan Spring Water and Black Water in glass bottles, for the table and the cabin.", "image": "/assets/products/himalayan-spring-water-glass-bottle.jpg", "alt": "OnyxAura Himalayan Spring Water in a 700 ml clear glass bottle with a matte black cap" }
     }
@@ -308,7 +308,7 @@
       "image": "/assets/products/black-water-glass-bottle.jpg",
       "imageAlt": "OnyxAura Black Water in a clear swing-top glass bottle",
       "title": "Black Water, Swing-top Glass Bottle | OnyxAura",
-      "metaDescription": "OnyxAura Black Water in a clear swing-top glass bottle: deep-mineral Himalayan mountain water for the table, hotels and gifting. MRP ₹999. Order online today.",
+      "metaDescription": "OnyxAura Black Water in a clear swing-top glass bottle: deep-mineral Himalayan mountain water for the table, hotels and gifting. MRP ₹1,200. Order online today.",
       "tagline": "Deep-mineral and crisp, in a swing-top bottle.",
       "lead": "From a high mountain spring in the north-western Himalaya, where the water runs through gneiss and ancient basalt. In clear glass with a swing-top stopper.",
       "copy": [
@@ -342,7 +342,7 @@
           "sku": "BLK-GLS-700",
           "format": "glass",
           "label": "Swing-top glass bottle",
-          "price": 999,
+          "price": 1200,
           "thumb": "/assets/products/black-water-glass-thumb.jpg",
           "images": [
             { "src": "/assets/products/black-water-glass-bottle.jpg", "label": "The bottle" },

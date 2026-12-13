@@ -13,7 +13,7 @@ The header (mega-menu) and footer live once, in `partials/`. The build writes th
 ## Pages
 | Page | Notes |
 |---|---|
-| `/` | Home: hero film, the source, the Himalaya in numbers (a film carousel, `assets/squeeze.js`), the craft in two photographs (`assets/home-duo.js`), the brand story in seven chapters (`assets/story.js`), the collection with MRPs, testimonials, Gold in 3D. Styles for the new sections: `assets/home-story.css` |
+| `/` | Home, one page (`assets/landing.css`, `assets/landing.js`): the Cabin to Sky opening (SVG; it moves with the scroll and holds a still frame for reduced motion), the ritual of water, the founder's story (moved here from `/story`, which now redirects to `/#story`), origin and craft, the collection showcase (built from `data/products.json` by `scripts/build-shop.js`), Gold in 3D, where you'll find us, testimonials, partnership and enquiry |
 | `/collection`, `/collection/can/<product>`, `/collection/glass/<product>` | The shop: two collections, six products, generated from `data/products.json` (old addresses redirect with 301s in `vercel.json`) |
 | `/checkout`, `/order` | Order request and confirmation (both `noindex`) |
 | `/gold` | Gold: the 3D bottle, the edition, the vessel inspector, the papers, how to receive one |
@@ -50,7 +50,7 @@ Set in Vercel > Settings > Environment Variables, then redeploy:
 - Never write or invent a testimonial: only real, consented words.
 
 ## Films
-The films are in `assets/video/` (hero and source) and `assets/himalaya/` (the four numbers), each at two sizes: `-1280`/`-960` for desktop, `-540`/`-600` for phones, with a `.webp` still of the first frame. The home carousel loads a film only for the card in front, only near the screen, and never with reduced motion or data saver on. The original full-size files were moved out of the site to `../_originals/`.
+The source film is in `assets/video/` at two sizes (`-1280` for desktop, `-540` for phones), each with a `.webp` still of the first frame. The original full-size files were moved out of the site to `../_originals/`.
 
 ## Pitch links
 Add `?for=BrandName` to any URL, e.g. `onyxaura.in/partnerships?for=Taj`. The name is shown in a banner and carried through internal links and the enquiry form.
